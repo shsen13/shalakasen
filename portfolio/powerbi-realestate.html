@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerBI Real Estate Dashboard - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+<style>
+:root{--gold:#F5C542;--amber:#D97706;--blue:#4A90D9;}
+.dashboard-wrap{background:var(--ink2);border:1px solid var(--border);padding:0;overflow:hidden;margin:2rem 0;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.db-header{background:#1a2744;padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.db-logo{background:#F2C811;color:#000;font-weight:800;font-size:.75rem;padding:.18rem .45rem;font-family:'JetBrains Mono',monospace;}
+.db-title{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#8A9BB8;letter-spacing:.05em;}
+.db-tabs{display:flex;gap:0;margin-left:auto;}
+.db-tab{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#6B7899;padding:.25rem .7rem;border-bottom:2px solid transparent;cursor:default;}
+.db-tab.active{color:#F2C811;border-bottom-color:#F2C811;}
+.db-body{padding:1.2rem;display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;}
+.db-col{display:flex;flex-direction:column;gap:.8rem;}
+/* KPI Strip */
+.kpi-strip{display:flex;gap:.5rem;}
+.kpi-card{flex:1;background:#1C2A4A;padding:.7rem .8rem;border:1px solid rgba(255,255,255,.06);}
+.kpi-val{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#F2C811;line-height:1;}
+.kpi-delta{font-family:'JetBrains Mono',monospace;font-size:.55rem;margin-top:.1rem;}
+.kpi-delta.up{color:#22C55E;}
+.kpi-delta.down{color:#EF4444;}
+.kpi-lbl{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:#5A6A88;margin-top:.2rem;}
+/* Chart panels */
+.db-panel{background:#1C2A4A;padding:.8rem;border:1px solid rgba(255,255,255,.06);}
+.db-panel-title{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:#8A9BB8;text-transform:uppercase;margin-bottom:.7rem;}
+/* Bar chart inline */
+.bar-h{display:flex;flex-direction:column;gap:.3rem;}
+.bar-row{display:flex;align-items:center;gap:.5rem;}
+.bar-lbl{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#6B7899;width:75px;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;background:rgba(255,255,255,.06);height:14px;position:relative;}
+.bar-fill{height:100%;position:relative;transition:width .8s ease;}
+.bar-fill::after{content:attr(data-val);position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.5rem;color:rgba(0,0,0,.8);}
+/* Donut stand-in */
+.donut-wrap{display:flex;gap:1rem;align-items:center;}
+.donut-svg{flex-shrink:0;}
+.donut-legend{display:flex;flex-direction:column;gap:.4rem;}
+.legend-row{display:flex;align-items:center;gap:.4rem;}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.legend-lbl{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#8A9BB8;}
+.legend-val{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#E0E8F8;margin-left:auto;}
+/* Line sparkline */
+.spark-wrap{height:70px;position:relative;}
+.spark-wrap svg{width:100%;height:100%;}
+/* Funnel */
+.funnel{display:flex;flex-direction:column;gap:.3rem;align-items:center;}
+.funnel-step{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 .6rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;}
+.funnel-lbl{color:#8A9BB8;}
+.funnel-val{color:#E0E8F8;}
+/* Map placeholder */
+.map-bg{background:linear-gradient(135deg,#0F1D36 0%,#1C2A4A 100%);height:160px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06);}
+.map-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#F2C811;box-shadow:0 0 8px #F2C811;}
+.map-dot::after{content:attr(data-lbl);position:absolute;left:10px;top:-2px;font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#8A9BB8;white-space:nowrap;}
+.map-dot.hot{background:#E8602C;box-shadow:0 0 12px #E8602C;width:9px;height:9px;}
+.map-grid-line{position:absolute;background:rgba(255,255,255,.04);}
+/* Table in db */
+.db-table{width:100%;border-collapse:collapse;}
+.db-table th{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.08em;color:#5A6A88;text-transform:uppercase;padding:.35rem .5rem;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;}
+.db-table td{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#8A9BB8;padding:.3rem .5rem;border-bottom:1px solid rgba(255,255,255,.04);}
+.db-table td.hi{color:#F2C811;}
+.db-table td.pos{color:#22C55E;}
+.db-table td.neg{color:#EF4444;}
+/* Bottom strip */
+.db-footer{background:#141E36;padding:.4rem 1rem;display:flex;align-items:center;gap:1rem;border-top:1px solid rgba(255,255,255,.06);}
+.db-footer-item{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#5A6A88;}
+.db-footer-item span{color:#8A9BB8;}
+/* Process steps */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:3rem;}
+.process-step{background:var(--card);padding:1.5rem;}
+.ps-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(242,200,17,.2);line-height:1;margin-bottom:.5rem;}
+.ps-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;}
+.ps-desc{font-size:.82rem;color:var(--slate);line-height:1.7;}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">Back to Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+
+<section class="cs-hero" style="background:linear-gradient(135deg,#0C0F1A 0%,#0F1D36 100%);">
+  <div class="cs-hero-bg">PBI</div>
+  <div class="cs-hero-content">
+    <div class="cs-type" style="color:#F2C811;">Marketing Analytics · PowerBI · Real Estate · Offline Campaign Intelligence</div>
+    <h1 style="color:#fff;">Bengaluru Real Estate<br><em style="color:#F2C811;">Market Intelligence Dashboard</em></h1>
+    <p class="cs-tagline">A Power BI dashboard tracking offline marketing campaign performance for a premium residential developer across 12 Bengaluru micro-markets - correlating print ads, hoardings, and event spend with inquiry velocity, site visit conversion, and booking rates to identify the highest-ROI channels.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Tool</label><span>Microsoft Power BI Desktop</span></div>
+      <div class="cs-meta-item"><label>Data Sources</label><span>CRM, Ad Spend Logs, Event Records, Site Visit Data</span></div>
+      <div class="cs-meta-item"><label>Scope</label><span>12 micro-markets, 14,872 leads, 12-month period</span></div>
+      <div class="cs-meta-item"><label>Type</label><span>Analytical / Hypothetical Project</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="stat-row">
+      <div class="stat-box"><div class="n" style="color:#F2C811;">14,872</div><div class="l">Total Inquiries Tracked</div></div>
+      <div class="stat-box"><div class="n coral">6.8%</div><div class="l">Lead-to-Booking Rate</div></div>
+      <div class="stat-box"><div class="n" style="color:#F2C811;">12</div><div class="l">Micro-Markets Mapped</div></div>
+      <div class="stat-box"><div class="n coral">-18%</div><div class="l">CPL Reduction Achieved</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD MOCKUP -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="color:#F2C811;">02 · The Dashboard</div>
+    <h2 class="section-title fade-up">Built in Power BI.<br><em style="color:#F2C811;">Driven by real campaign data.</em></h2>
+
+    <div class="dashboard-wrap fade-up">
+      <!-- Header -->
+      <div class="db-header">
+        <div class="db-logo">PBI</div>
+        <div class="db-title">Bengaluru Residential Market Intelligence · FY2024 Offline Campaign Tracker</div>
+        <div class="db-tabs">
+          <div class="db-tab active">Overview</div>
+          <div class="db-tab">By Channel</div>
+          <div class="db-tab">Locality Drill</div>
+          <div class="db-tab">Funnel</div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div style="padding:1rem 1.2rem .2rem; background:#131E38;">
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-val">14,872</div>
+            <div class="kpi-delta up">+12.4% MoM</div>
+            <div class="kpi-lbl">Total Leads</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:#22C55E;">1,013</div>
+            <div class="kpi-delta up">+8.1% MoM</div>
+            <div class="kpi-lbl">Site Visits</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:#E8602C;">6.8%</div>
+            <div class="kpi-delta down">-0.4pp MoM</div>
+            <div class="kpi-lbl">Lead-to-Book Rate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:#F2C811;">INR 847</div>
+            <div class="kpi-delta up">-18% vs target</div>
+            <div class="kpi-lbl">Avg Cost Per Lead</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:#4A90D9;">INR 2.1Cr</div>
+            <div class="kpi-delta up">+6.7% MoM</div>
+            <div class="kpi-lbl">Avg Booking Value</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main body -->
+      <div class="db-body">
+        <!-- Left col -->
+        <div class="db-col">
+          <!-- Channel performance bar chart -->
+          <div class="db-panel">
+            <div class="db-panel-title">Lead Volume by Channel // Oct 2023 - Sep 2024</div>
+            <div class="bar-h">
+              <div class="bar-row"><div class="bar-lbl">Google Ads</div><div class="bar-track"><div class="bar-fill" data-val="4,241" style="width:85%;background:linear-gradient(to right,#F2C811,#D4A90E);"></div></div></div>
+              <div class="bar-row"><div class="bar-lbl">Facebook</div><div class="bar-track"><div class="bar-fill" data-val="3,118" style="width:63%;background:linear-gradient(to right,#4A90D9,#3A72B0);"></div></div></div>
+              <div class="bar-row"><div class="bar-lbl">Instagram</div><div class="bar-track"><div class="bar-fill" data-val="2,904" style="width:58%;background:linear-gradient(to right,#9B59B6,#7D4A94);"></div></div></div>
+              <div class="bar-row"><div class="bar-lbl">Hoardings</div><div class="bar-track"><div class="bar-fill" data-val="1,876" style="width:38%;background:linear-gradient(to right,#E8602C,#C94B2D);"></div></div></div>
+              <div class="bar-row"><div class="bar-lbl">Print Ads</div><div class="bar-track"><div class="bar-fill" data-val="1,492" style="width:30%;background:linear-gradient(to right,#22C55E,#16A34A);"></div></div></div>
+              <div class="bar-row"><div class="bar-lbl">Events</div><div class="bar-track"><div class="bar-fill" data-val="892" style="width:18%;background:linear-gradient(to right,#06B6D4,#0891B2);"></div></div></div>
+              <div class="bar-row"><div class="bar-lbl">LinkedIn</div><div class="bar-track"><div class="bar-fill" data-val="349" style="width:7%;background:linear-gradient(to right,#4A90D9,#3A72B0);"></div></div></div>
+            </div>
+          </div>
+
+          <!-- Inquiry trend sparkline -->
+          <div class="db-panel">
+            <div class="db-panel-title">Monthly Inquiry Trend - All Channels</div>
+            <div class="spark-wrap">
+              <svg viewBox="0 0 400 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F2C811" stop-opacity=".3"/>
+                    <stop offset="100%" stop-color="#F2C811" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,55 L33,50 L66,48 L100,45 L133,42 L166,38 L200,40 L233,30 L266,22 L300,18 L333,15 L366,10 L400,8" stroke="#F2C811" stroke-width="1.5" fill="none"/>
+                <path d="M0,55 L33,50 L66,48 L100,45 L133,42 L166,38 L200,40 L233,30 L266,22 L300,18 L333,15 L366,10 L400,8 L400,70 L0,70 Z" fill="url(#sparkGrad)"/>
+                <!-- Month labels -->
+                <text x="0" y="68" font-family="monospace" font-size="5" fill="#5A6A88">Oct</text>
+                <text x="66" y="68" font-family="monospace" font-size="5" fill="#5A6A88">Dec</text>
+                <text x="133" y="68" font-family="monospace" font-size="5" fill="#5A6A88">Feb</text>
+                <text x="200" y="68" font-family="monospace" font-size="5" fill="#5A6A88">Apr</text>
+                <text x="266" y="68" font-family="monospace" font-size="5" fill="#5A6A88">Jun</text>
+                <text x="333" y="68" font-family="monospace" font-size="5" fill="#5A6A88">Aug</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Locality table -->
+          <div class="db-panel">
+            <div class="db-panel-title">Top Localities by Lead Quality Score</div>
+            <table class="db-table">
+              <tr><th>Locality</th><th>Leads</th><th>Site Visit %</th><th>Book Rate</th><th>CPL</th></tr>
+              <tr><td class="hi">Whitefield</td><td>2,341</td><td class="pos">9.4%</td><td class="pos">8.2%</td><td class="pos">INR 612</td></tr>
+              <tr><td class="hi">Sarjapur Road</td><td>1,987</td><td class="pos">8.7%</td><td>7.1%</td><td class="pos">INR 701</td></tr>
+              <tr><td>Electronic City</td><td>1,654</td><td>7.2%</td><td>6.8%</td><td>INR 823</td></tr>
+              <tr><td>Hebbal</td><td>1,432</td><td>6.9%</td><td>6.1%</td><td>INR 942</td></tr>
+              <tr><td class="neg">KR Puram</td><td>891</td><td class="neg">4.1%</td><td class="neg">3.2%</td><td class="neg">INR 1,847</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right col -->
+        <div class="db-col">
+          <!-- Donut - budget split -->
+          <div class="db-panel">
+            <div class="db-panel-title">Offline Budget Split</div>
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 80 80" width="90" height="90">
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#1C2A4A" stroke-width="14"/>
+                <!-- Hoardings 38% -->
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#E8602C" stroke-width="14" stroke-dasharray="66 110" stroke-dashoffset="28" transform="rotate(-90 40 40)"/>
+                <!-- Print 31% -->
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#F2C811" stroke-width="14" stroke-dasharray="54 122" stroke-dashoffset="-38" transform="rotate(-90 40 40)"/>
+                <!-- Events 19% -->
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#22C55E" stroke-width="14" stroke-dasharray="33 143" stroke-dashoffset="-92" transform="rotate(-90 40 40)"/>
+                <!-- OOH Other 12% -->
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#4A90D9" stroke-width="14" stroke-dasharray="21 155" stroke-dashoffset="-125" transform="rotate(-90 40 40)"/>
+                <text x="40" y="37" text-anchor="middle" font-family="monospace" font-size="9" fill="#F2C811" font-weight="bold">INR</text>
+                <text x="40" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#8A9BB8">12.6Cr</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-row"><div class="legend-dot" style="background:#E8602C;"></div><div class="legend-lbl">Hoardings</div><div class="legend-val">38%</div></div>
+                <div class="legend-row"><div class="legend-dot" style="background:#F2C811;"></div><div class="legend-lbl">Print Ads</div><div class="legend-val">31%</div></div>
+                <div class="legend-row"><div class="legend-dot" style="background:#22C55E;"></div><div class="legend-lbl">Site Events</div><div class="legend-val">19%</div></div>
+                <div class="legend-row"><div class="legend-dot" style="background:#4A90D9;"></div><div class="legend-lbl">OOH / Other</div><div class="legend-val">12%</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Funnel -->
+          <div class="db-panel">
+            <div class="db-panel-title">Conversion Funnel - All Channels</div>
+            <div class="funnel">
+              <div class="funnel-step" style="width:100%;background:linear-gradient(to right,#F2C811,rgba(242,200,17,.7));border-radius:2px;">
+                <span class="funnel-lbl" style="color:#000;">Total Impressions</span><span class="funnel-val" style="color:#000;">4.2M</span>
+              </div>
+              <div class="funnel-step" style="width:85%;background:rgba(242,200,17,.3);">
+                <span class="funnel-lbl">Unique Reach</span><span class="funnel-val">1.8M</span>
+              </div>
+              <div class="funnel-step" style="width:65%;background:rgba(242,200,17,.2);">
+                <span class="funnel-lbl">Inquiries Generated</span><span class="funnel-val">14,872</span>
+              </div>
+              <div class="funnel-step" style="width:45%;background:rgba(232,96,44,.25);">
+                <span class="funnel-lbl">Site Visits Booked</span><span class="funnel-val">1,013 (6.8%)</span>
+              </div>
+              <div class="funnel-step" style="width:28%;background:rgba(232,96,44,.4);">
+                <span class="funnel-lbl">Bookings Confirmed</span><span class="funnel-val">69 (6.8%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="db-panel">
+            <div class="db-panel-title">Inquiry Heat Map - Bengaluru Micro-Markets</div>
+            <div class="map-bg">
+              <!-- Grid lines -->
+              <div class="map-grid-line" style="left:25%;top:0;width:1px;height:100%;"></div>
+              <div class="map-grid-line" style="left:50%;top:0;width:1px;height:100%;"></div>
+              <div class="map-grid-line" style="left:75%;top:0;width:1px;height:100%;"></div>
+              <div class="map-grid-line" style="top:33%;left:0;height:1px;width:100%;"></div>
+              <div class="map-grid-line" style="top:66%;left:0;height:1px;width:100%;"></div>
+              <!-- Hot dots -->
+              <div class="map-dot hot" data-lbl="Whitefield" style="left:72%;top:32%;"></div>
+              <div class="map-dot hot" data-lbl="Sarjapur Rd" style="left:65%;top:58%;"></div>
+              <div class="map-dot" data-lbl="Hebbal" style="left:38%;top:18%;"></div>
+              <div class="map-dot" data-lbl="Electronic City" style="left:50%;top:75%;"></div>
+              <div class="map-dot" data-lbl="Marathahalli" style="left:60%;top:42%;"></div>
+              <div class="map-dot" data-lbl="Bannerghatta" style="left:42%;top:68%;"></div>
+              <div class="map-dot" style="left:30%;top:45%;width:4px;height:4px;background:#4A90D9;box-shadow:0 0 6px #4A90D9;" data-lbl="Yeshwanthpur"></div>
+              <!-- Legend -->
+              <div style="position:absolute;bottom:.4rem;left:.6rem;display:flex;gap:.6rem;align-items:center;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#E8602C;box-shadow:0 0 8px #E8602C;"></div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#8A9BB8;">High demand zone</span>
+                <div style="width:6px;height:6px;border-radius:50%;background:#F2C811;"></div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#8A9BB8;">Medium</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer bar -->
+      <div class="db-footer">
+        <div class="db-footer-item">Data refreshed: <span>Daily · CRM sync</span></div>
+        <div class="db-footer-item">Period: <span>Oct 2023 - Sep 2024</span></div>
+        <div class="db-footer-item">Source: <span>CRM · Ad Manager · Event Logs · Site Visit Tracker</span></div>
+        <div class="db-footer-item" style="margin-left:auto;">Built by: <span>Shalaka Sen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="color:#F2C811;">03 · How It Was Built</div>
+    <h2 class="section-title fade-up">From raw CRM data<br><em style="color:#F2C811;">to actionable intelligence.</em></h2>
+    <div class="process-grid fade-up">
+      <div class="process-step">
+        <div class="ps-num">01</div>
+        <div class="ps-title">Data Ingestion</div>
+        <div class="ps-desc">Connected Power BI to CRM export (14,872 lead records), ad spend logs from Facebook/Google/print, event attendance sheets, and site visit records. Standardised locality naming across sources using Power Query.</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">02</div>
+        <div class="ps-title">Data Modelling</div>
+        <div class="ps-desc">Built a star schema with a central Leads fact table linked to Channel, Locality, Campaign, and Date dimension tables. Calculated CPL, lead quality score, and conversion rate as DAX measures.</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">03</div>
+        <div class="ps-title">Dashboard Design</div>
+        <div class="ps-desc">Built 4 report pages: Overview (KPIs + trends), Channel Deep Dive (CPL and conversion by source), Locality Matrix (micro-market heat map), and Funnel Analysis (conversion at each stage).</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">04</div>
+        <div class="ps-title">Insight Generation</div>
+        <div class="ps-desc">Identified Whitefield and Sarjapur Road as priority micro-markets (highest inquiry quality and lowest CPL). Recommended reallocating 20% of hoarding spend to Google Ads to reduce average CPL from INR 1,040 to INR 847.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY INSIGHTS -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="color:#F2C811;">04 · Key Findings</div>
+    <h2 class="section-title fade-up">What the dashboard<br><em style="color:#F2C811;">uncovered.</em></h2>
+    <div class="cards-grid fade-up" style="margin-top: 2rem;">
+      <div class="card gold-accent">
+        <div class="card-meta" style="color:#F2C811;">Finding 1</div>
+        <h4>Google Ads: Highest Volume, Best CPL</h4>
+        <p>Google Ads generated 28.5% of all leads at INR 612 CPL average - 41% below the campaign average. The channel was underweighted relative to its performance, receiving only 22% of the digital budget.</p>
+      </div>
+      <div class="card coral-accent">
+        <div class="card-meta">Finding 2</div>
+        <h4>Hoardings: High Spend, Mixed Results</h4>
+        <p>Hoardings consumed 38% of offline budget but delivered 12.6% of leads at an INR 1,847 CPL in low-performing localities. High-density corridors (Sarjapur Road, ORR) retained good ROI; peripheral sites did not.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Finding 3</div>
+        <h4>Events Convert at 3x the Average</h4>
+        <p>Site events generated only 892 inquiries but converted to bookings at 18.4% - nearly 3x the channel average. Cost per booking from events was 40% lower than Google Ads despite higher CPL, because of vastly superior intent quality.</p>
+      </div>
+    </div>
+    <div class="insight fade-up" style="margin-top: 2rem;">
+      <strong>Business Recommendation</strong>
+      <p>Reallocate 20% of hoarding budget from peripheral sites to Google Ads (Whitefield + Sarjapur Road radius targeting) and increase site event frequency from 2 to 5 per quarter. Projected impact: 18% CPL reduction and 12% booking rate improvement within two quarters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">05 · Skills Demonstrated</div>
+    <div class="skills-wrap fade-up">
+      <span class="skill-pill analytics">Microsoft Power BI</span>
+      <span class="skill-pill analytics">DAX Measures</span>
+      <span class="skill-pill analytics">Power Query (ETL)</span>
+      <span class="skill-pill analytics">Star Schema Modelling</span>
+      <span class="skill-pill analytics">Offline Campaign Analytics</span>
+      <span class="skill-pill analytics">CPL Optimisation</span>
+      <span class="skill-pill analytics">Conversion Funnel Analysis</span>
+      <span class="skill-pill">Real Estate Marketing</span>
+      <span class="skill-pill">CRM Data Integration</span>
+      <span class="skill-pill">Geographic Market Analysis</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">Back to Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('progress').style.width=(document.documentElement.scrollTop/(document.documentElement.scrollHeight-document.documentElement.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

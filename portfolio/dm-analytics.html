@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct Mail Campaign Analysis - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+<style>
+.slide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 2rem; }
+.slide-frame { background: var(--card); overflow: hidden; }
+.slide-frame img { width: 100%; height: auto; display: block; filter: saturate(.9); transition: filter .3s; }
+.slide-frame:hover img { filter: saturate(1); }
+.slide-caption { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: .5rem .8rem; background: var(--card); }
+.slide-solo { background: var(--card); overflow: hidden; margin: 2rem 0; }
+.slide-solo img { width: 100%; height: auto; display: block; }
+.seg-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.seg-table th { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); padding: .75rem 1rem; text-align: left; border-bottom: 1px solid rgba(0,201,167,.3); }
+.seg-table td { font-size: .9rem; color: var(--slate); padding: .75rem 1rem; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: .75rem; }
+.seg-table tr:hover td { background: rgba(0,201,167,.03); }
+.seg-table td.winner { color: var(--teal); font-weight: 500; }
+.seg-table td.loser { color: var(--coral); }
+.seg-table td.num { text-align: right; color: var(--white); font-weight: 500; }
+.finding-block { background: var(--card); border-left: 2px solid var(--teal); padding: 1.5rem 2rem; margin: 1.5rem 0; }
+.finding-block.coral { border-left-color: var(--coral); }
+.finding-block.gold { border-left-color: var(--gold); }
+.finding-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--teal); line-height: 1; margin-bottom: .4rem; }
+.finding-num.coral { color: var(--coral); }
+.finding-num.gold { color: var(--gold); }
+.finding-label { font-family: 'JetBrains Mono', monospace; font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+.finding-desc { font-size: .9rem; color: var(--slate); line-height: 1.75; }
+.rec-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 2rem; }
+.rec-card { background: var(--card); padding: 1.5rem; }
+.rec-seg { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .12em; color: var(--teal); text-transform: uppercase; margin-bottom: .5rem; }
+.rec-action { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: .6rem; }
+.rec-desc { font-size: .82rem; color: var(--slate); line-height: 1.7; }
+.rec-impact { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--teal); margin-top: .8rem; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">Back to Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-bg">DM</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Marketing Analytics · Direct Mail · Campaign Optimization · Stuart School of Business</div>
+    <h1>Direct Mail<br><em>Campaign Analysis</em></h1>
+    <p class="cs-tagline">Analysed a 10.7M-piece direct mail campaign across 5 customer segments and 90+ travel destinations to diagnose a $33.9M revenue shortfall and deliver a data-backed reallocation strategy with $19-27M recovery impact.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Context</label><span>Academic Project, Stuart School of Business</span></div>
+      <div class="cs-meta-item"><label>Tools</label><span>Excel, Statistical Analysis</span></div>
+      <div class="cs-meta-item"><label>Data Scale</label><span>10.7M records, 5 segments, 90+ geos</span></div>
+      <div class="cs-meta-item"><label>Outcome</label><span>$19-27M recovery strategy identified</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="stat-row">
+      <div class="stat-box"><div class="n">10.7M</div><div class="l">Mail Pieces Deployed</div></div>
+      <div class="stat-box"><div class="n">$319.1M</div><div class="l">Actual Revenue Generated</div></div>
+      <div class="stat-box"><div class="n coral">-$33.9M</div><div class="l">Revenue Shortfall vs Projection</div></div>
+      <div class="stat-box"><div class="n">$19-27M</div><div class="l">Recovery Identified</div></div>
+      <div class="stat-box"><div class="n">90+</div><div class="l">Destinations Analysed</div></div>
+      <div class="stat-box"><div class="n">0.84%</div><div class="l">Overall Conversion Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW SLIDES -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">01 · Campaign Overview</div>
+    <h2 class="section-title fade-up">The numbers behind<br><em>the shortfall.</em></h2>
+    <p class="lead fade-up">A travel company deployed 10.7 million mail pieces across 5 customer segments and 90+ cruise and holiday destinations between October and December 2024. The campaign generated $319.1M in revenue against a $369.8M projection - a $33.9M shortfall (9.17% below target). The question was not just why, but where the budget had failed to convert.</p>
+
+    <div class="slide-solo fade-up">
+      <img src="img/dm-03.jpg" alt="Campaign Performance - Revenue by Segment and Conversion Rates">
+      <div class="slide-caption">Slide 02 - Revenue by Segment vs Conversion Rate by Segment - the core mismatch</div>
+    </div>
+
+    <div class="slide-solo fade-up">
+      <img src="img/dm-04.jpg" alt="Key Learning 1 - Budget Misallocation">
+      <div class="slide-caption">Key Learning 1 - Budget vs Revenue percentage by segment - the backwards allocation</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FINDINGS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">02 · Key Findings</div>
+    <h2 class="section-title fade-up">What the data<br><em>actually revealed.</em></h2>
+
+    <div class="cards-grid two-col fade-up" style="margin-top: 2rem;">
+      <div class="finding-block">
+        <div class="finding-num">3x</div>
+        <div class="finding-label">More spend on worst vs best segment</div>
+        <div class="finding-desc">Segment 5 received 32.69% of total mail volume despite the lowest conversion rate (0.46%). Segment 1 - the best performer at 1.44% CR - received only 22.45%. Budget was inverted against performance.</div>
+      </div>
+      <div class="finding-block coral">
+        <div class="finding-num coral">-9.17%</div>
+        <div class="finding-label">Revenue below projection</div>
+        <div class="finding-desc">The $33.9M shortfall is directly attributable to misallocated mail volumes. Segment 1 overperformed its allocation by 1.8x. Segments 4 and 5 both underperformed. The campaign structure created its own drag.</div>
+      </div>
+    </div>
+
+    <!-- Segment table -->
+    <div class="fade-up" style="margin-top: 3rem;">
+      <div class="section-label" style="margin-bottom: 1rem;">Segment Performance Breakdown</div>
+      <table class="seg-table">
+        <tr>
+          <th>Segment</th>
+          <th>% of Mail Sent</th>
+          <th>% of Revenue</th>
+          <th>Conversion Rate</th>
+          <th>Avg Order Value</th>
+          <th>Performance</th>
+          <th>Signal</th>
+        </tr>
+        <tr>
+          <td class="winner">Segment 1</td>
+          <td class="num">22.45%</td>
+          <td class="num winner">40.48%</td>
+          <td class="winner">1.44%</td>
+          <td class="num">$3,728</td>
+          <td class="winner">Overperform +1.8x</td>
+          <td class="winner">Scale aggressively</td>
+        </tr>
+        <tr>
+          <td>Segment 2</td>
+          <td class="num">22.36%</td>
+          <td class="num">21.90%</td>
+          <td>0.84%</td>
+          <td class="num">$3,537</td>
+          <td>Proportional</td>
+          <td>Maintain</td>
+        </tr>
+        <tr>
+          <td>Segment 3</td>
+          <td class="num">2.14%</td>
+          <td class="num winner">2.55%</td>
+          <td class="winner">1.00%</td>
+          <td class="num">-</td>
+          <td class="winner">Overperform</td>
+          <td class="winner">Test +50% volume</td>
+        </tr>
+        <tr>
+          <td>Segment 4</td>
+          <td class="num">20.37%</td>
+          <td class="num">17.85%</td>
+          <td>0.76%</td>
+          <td class="num">-</td>
+          <td class="loser">Underperform -0.9x</td>
+          <td class="loser">Test new creatives</td>
+        </tr>
+        <tr>
+          <td class="loser">Segment 5</td>
+          <td class="num loser">32.69%</td>
+          <td class="num loser">17.22%</td>
+          <td class="loser">0.46%</td>
+          <td class="num">$3,400</td>
+          <td class="loser">Severe -0.5x</td>
+          <td class="loser">Reduce to 27%</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- GEOGRAPHY AND CREATIVES SLIDES -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">03 · Geography and Creative Analysis</div>
+    <h2 class="section-title fade-up">Where geography<br><em>changes everything.</em></h2>
+
+    <div class="slide-solo fade-up">
+      <img src="img/dm-05.jpg" alt="ROI by Top Destination - Bahamas-NJ leads at $158 per piece">
+      <div class="slide-caption">ROI by top destination - Bahamas-NJ at $158/piece is 6x the campaign average</div>
+    </div>
+
+    <div class="cards-grid two-col fade-up" style="margin-top: 2rem;">
+      <div class="finding-block gold">
+        <div class="finding-num gold">$158</div>
+        <div class="finding-label">ROI per piece - Bahamas-NJ (best destination)</div>
+        <div class="finding-desc">The Bahamas-NJ destination achieved $158 ROI per mail piece - 6x the campaign average. The top 5 destinations averaged $62 per piece. Expanding these high-ROI geographies by 30-40% could add $8-12M in revenue.</div>
+      </div>
+      <div class="finding-block">
+        <div class="finding-num">1.5x</div>
+        <div class="finding-label">Efficiency of top 5 creative combinations</div>
+        <div class="finding-desc">The top 5 segment-creative combinations generated 18% of total revenue on only 12% of total mail volume - a 1.5x efficiency ratio. Segment 1 dominates all 4 top-performing combos. Scaling proven pairs and testing new creatives exclusively on Segment 1 could add $3-5M.</div>
+      </div>
+    </div>
+
+    <div class="slide-grid fade-up" style="margin-top: 2rem;">
+      <div>
+        <div class="slide-frame"><img src="img/dm-06.jpg" alt="Budget allocation slide"></div>
+        <div class="slide-caption">All 5 segments - mail allocation vs revenue generation</div>
+      </div>
+      <div>
+        <div class="slide-frame"><img src="img/dm-07.jpg" alt="Scaling opportunities slide"></div>
+        <div class="slide-caption">Scaling opportunities by segment with projected impact</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENT DETAIL -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">04 · Segment-Level Diagnosis</div>
+    <h2 class="section-title fade-up">Each segment has<br><em>a clear role.</em></h2>
+
+    <div class="slide-grid fade-up">
+      <div>
+        <div class="slide-frame"><img src="img/dm-08.jpg" alt="Segment performance issues"></div>
+        <div class="slide-caption">Segment performance issues - identifying the problem segments</div>
+      </div>
+      <div>
+        <div class="slide-frame"><img src="img/dm-09.jpg" alt="Next steps by segment"></div>
+        <div class="slide-caption">Recommended next steps per segment with projected total recovery</div>
+      </div>
+    </div>
+
+    <div class="rec-row fade-up" style="margin-top: 2rem;">
+      <div class="rec-card">
+        <div class="rec-seg">Segment 1</div>
+        <div class="rec-action" style="color: var(--teal);">Scale Aggressively</div>
+        <div class="rec-desc">Increase mail allocation from 22% to 28%. Proven 1.44% CR and $3,728 AOV justify heavy investment. Test new creative variants exclusively within this segment.</div>
+        <div class="rec-impact">+$8-10M projected revenue</div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-seg">Segment 2 + 3</div>
+        <div class="rec-action">Maintain + Test</div>
+        <div class="rec-desc">Segment 2 is proportional - hold allocation. Segment 3 shows strong 1% CR at small scale. Test +50% volume increase to validate performance at larger scale.</div>
+        <div class="rec-impact">+$1-2M from Segment 3 test</div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-seg">Segment 4 + 5</div>
+        <div class="rec-action" style="color: var(--coral);">Reduce + Redirect</div>
+        <div class="rec-desc">Segment 5 from 33% to 27%. Segment 4 minor trim with creative testing. Freed budget flows directly to Segment 1 and the Bahamas/Alaska geo expansion.</div>
+        <div class="rec-impact">Saves $8-12M in misdirected spend</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOVERY PROJECTION SLIDE -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">05 · Recovery Strategy</div>
+    <h2 class="section-title fade-up">Total identified<br><em>recovery: $19-27M.</em></h2>
+
+    <div class="slide-solo fade-up">
+      <img src="img/dm-09.jpg" alt="Next steps and total recovery">
+      <div class="slide-caption">Final recommended reallocation formula - each segment has a defined role</div>
+    </div>
+
+    <div class="cards-grid fade-up" style="margin-top: 2rem;">
+      <div class="card">
+        <div class="card-meta">Reallocation Formula</div>
+        <h4>Seg 1: +5-6% (22% to 28%)</h4>
+        <p>The proven winner. Every extra mail piece here returns 1.8x the average. Scale without hesitation.</p>
+      </div>
+      <div class="card coral-accent">
+        <div class="card-meta">Reduction</div>
+        <h4>Seg 5: -5-6% (33% to 27%)</h4>
+        <p>0.46% conversion rate is less than a third of Segment 1. Every saved piece redirected to Seg 1 multiplies ROI by 3x.</p>
+      </div>
+      <div class="card gold-accent">
+        <div class="card-meta">Geographic Expansion</div>
+        <h4>Bahamas + Alaska: +30-40%</h4>
+        <p>Bahamas-NJ returns $158/piece vs $26 campaign average. Geographic concentration in proven ROI pockets is the fastest path to recovery.</p>
+      </div>
+    </div>
+
+    <div class="insight fade-up" style="margin-top: 3rem;">
+      <strong>Key Takeaway</strong>
+      <p>The campaign did not fail because of poor creative, wrong timing, or insufficient volume. It failed because of a structural misallocation of budget against what the data had already proven. The fix is not a creative overhaul - it is a reallocation. Move 5-6% from Segment 5 to Segment 1, expand Bahamas and Alaska geography by 30-40%, and scale the top-5 segment-creative combinations. Total projected recovery: $19-27M without increasing total mail volume.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-label fade-up">06 · Skills Demonstrated</div>
+    <h2 class="section-title fade-up">Analytical methods<br><em>applied.</em></h2>
+    <div class="skills-wrap fade-up">
+      <span class="skill-pill analytics">Campaign Data Analysis</span>
+      <span class="skill-pill analytics">Segment Performance Benchmarking</span>
+      <span class="skill-pill analytics">ROI Calculation and Attribution</span>
+      <span class="skill-pill analytics">Geographic Performance Mapping</span>
+      <span class="skill-pill analytics">Budget Reallocation Modelling</span>
+      <span class="skill-pill analytics">Excel Advanced</span>
+      <span class="skill-pill">Direct Marketing Strategy</span>
+      <span class="skill-pill">Business Statistics and Analytics</span>
+      <span class="skill-pill">KPI Framework Design</span>
+      <span class="skill-pill">Data Visualisation</span>
+      <span class="skill-pill">Conversion Rate Analysis</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">Back to Portfolio</a></div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('progress').style.width=(document.documentElement.scrollTop/(document.documentElement.scrollHeight-document.documentElement.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

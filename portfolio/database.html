@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhD Database Design  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:var(--navy2);">
+  <div class="cs-hero-bg">PH</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Academic · SQL · Database Design</div>
+    <h1>PhD Database Design</h1>
+    <p class="cs-tagline">Full relational database design proposal for modernizing PhD program management at the Richard Ivey School of Business  - from conceptual ER model through logical normalization to physical SQL implementation. Academic project, Illinois Tech.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Period</label><span>2025 · Stuart School of Business, Illinois Tech</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">Overview</div>
+    <h2 class="section-title fade-up">What I <em>delivered.</em></h2>
+    <div class="cards-grid two-col fade-up">
+      <div class="card"><div class="card-top"></div><h4>Conceptual Design: 9-Entity ER Model</h4><p>Designed a complete entity-relationship model covering: Student, Faculty, Enrollment, Course, Area Group, Requirement, Student Progress, Thesis, and Thesis Committee. Defined cardinality, relationships, and business rules. Identified key assumptions (max 5 committee members, single-student thesis authorship, enrollment ID as enterprise key).</p></div><div class="card"><div class="card-top"></div><h4>Logical & Physical Implementation</h4><p>Full schema normalization across all 9 entities. Data dictionary with data types, null constraints, and domain creation (e.g., domain_association for internal/external faculty). Physical CREATE TABLE statements in SQL with primary and foreign keys. INSERT, UPDATE, DELETE examples. CREATE VIEW queries for Enrollment Report and Student Progress Report.</p></div>
+    </div>
+    
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">Skills Demonstrated</div>
+    <div class="skills-wrap fade-up"><span class="skill-pill">SQL</span><span class="skill-pill">Database Design</span><span class="skill-pill">ER Modelling</span><span class="skill-pill">Normalization</span><span class="skill-pill">Data Dictionary</span><span class="skill-pill">Marketing Analytics (Analytics track)</span><span class="skill-pill">Business Statistics</span></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau Travel Recovery Dashboard - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+<style>
+:root{--tab-blue:#4A90D9;--tab-orange:#E8602C;--tab-green:#22C55E;--tab-gray:#6B7899;}
+/* Tableau UI chrome */
+.tableau-wrap{background:#1B1F2E;border:1px solid rgba(74,144,217,.2);overflow:hidden;margin:2rem 0;box-shadow:0 24px 80px rgba(0,0,0,.6);}
+.tab-header{background:#1A1F30;padding:.55rem 1rem;display:flex;align-items:center;gap:.8rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.tab-logo{background:#4A90D9;color:#fff;font-weight:800;font-size:.7rem;padding:.2rem .5rem;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;}
+.tab-workbook{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:#8A9BB8;letter-spacing:.04em;}
+.tab-sheets{display:flex;gap:0;margin-left:auto;}
+.tab-sheet{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#6B7899;padding:.22rem .75rem;border-bottom:2px solid transparent;cursor:default;border-right:1px solid rgba(255,255,255,.06);}
+.tab-sheet.active{color:#4A90D9;border-bottom-color:#4A90D9;background:rgba(74,144,217,.07);}
+.tab-toolbar{background:#161B2C;padding:.3rem 1rem;display:flex;gap:.6rem;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);}
+.tool-btn{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#5A6A88;padding:.18rem .5rem;border:1px solid rgba(255,255,255,.08);background:transparent;cursor:default;}
+.tool-sep{width:1px;height:14px;background:rgba(255,255,255,.08);}
+.filter-pill{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#4A90D9;padding:.18rem .6rem;border:1px solid rgba(74,144,217,.4);background:rgba(74,144,217,.07);}
+/* Dashboard body */
+.tab-body{padding:.8rem;background:#1B1F2E;display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem;}
+.tab-panel{background:#151B2C;border:1px solid rgba(255,255,255,.06);padding:.7rem;}
+.tab-panel.span2{grid-column:span 2;}
+.tp-title{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.08em;color:#8A9BB8;text-transform:uppercase;margin-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:.4rem;}
+/* Line chart */
+.line-chart-svg{width:100%;height:auto;display:block;}
+/* Scatter plot */
+.scatter-svg{width:100%;height:auto;display:block;}
+/* Heatmap */
+.heatmap{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;}
+.hm-cell{height:18px;position:relative;}
+.hm-cell:hover .hm-tip{display:block;}
+.hm-tip{display:none;position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#0F1520;border:1px solid rgba(74,144,217,.4);padding:3px 6px;font-family:'JetBrains Mono',monospace;font-size:.5rem;color:#8A9BB8;white-space:nowrap;z-index:10;}
+/* Bar chart */
+.v-bars{display:flex;gap:2px;align-items:flex-end;height:100px;}
+.v-bar{flex:1;position:relative;min-height:2px;transition:opacity .2s;}
+.v-bar:hover{opacity:.85;}
+.v-bar-lbl{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.42rem;color:#5A6A88;white-space:nowrap;}
+/* Score table */
+.score-table{width:100%;border-collapse:collapse;}
+.score-table th{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.07em;color:#5A6A88;text-transform:uppercase;padding:.3rem .5rem;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;}
+.score-table td{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#8A9BB8;padding:.28rem .5rem;border-bottom:1px solid rgba(255,255,255,.04);}
+.score-bar{display:inline-block;height:5px;vertical-align:middle;margin-right:4px;border-radius:2px;}
+/* Status bar */
+.tab-statusbar{background:#161B2C;padding:.3rem 1rem;display:flex;gap:1.2rem;border-top:1px solid rgba(255,255,255,.05);}
+.status-item{font-family:'JetBrains Mono',monospace;font-size:.5rem;color:#4A6A88;}
+.status-item span{color:#8A9BB8;}
+/* Process */
+.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:2rem;}
+.source-card{background:var(--card);padding:1.5rem;}
+.source-icon{font-size:1.5rem;margin-bottom:.6rem;}
+.source-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.3rem;}
+.source-desc{font-size:.8rem;color:var(--slate);line-height:1.65;}
+.source-field{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--teal);margin-top:.5rem;}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">Back to Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+
+<section class="cs-hero" style="background:linear-gradient(135deg,#0C0F1A 0%,#0F1826 100%);">
+  <div class="cs-hero-bg">TAB</div>
+  <div class="cs-hero-content">
+    <div class="cs-type" style="color:#4A90D9;">Marketing Analytics · Tableau · Travel Industry · Content ROI Intelligence</div>
+    <h1 style="color:#fff;">Travel Recovery<br><em style="color:#4A90D9;">Analytics Dashboard</em></h1>
+    <p class="cs-tagline">A Tableau dashboard tracking Holidify.com's content and SEO-led recovery strategy post-pandemic (2022-2024), measuring organic traffic velocity, destination-level conversion, and the ROI of editorial investment across 15 regional content teams - identifying the 20% of content driving 80% of recovery.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Tool</label><span>Tableau Desktop + Tableau Server</span></div>
+      <div class="cs-meta-item"><label>Data Sources</label><span>Google Search Console, GA4, SEMrush, Ahrefs, CRM</span></div>
+      <div class="cs-meta-item"><label>Context</label><span>Based on Holidify.com experience (2018-2024)</span></div>
+      <div class="cs-meta-item"><label>Type</label><span>Analytical Project</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="stat-row">
+      <div class="stat-box"><div class="n" style="color:#4A90D9;">+50%</div><div class="l">Organic Traffic Growth Tracked</div></div>
+      <div class="stat-box"><div class="n" style="color:#4A90D9;">15</div><div class="l">Regional Content Teams Measured</div></div>
+      <div class="stat-box"><div class="n coral">$3 CPC</div><div class="l">Affiliate Benchmark Tracked</div></div>
+      <div class="stat-box"><div class="n" style="color:#22C55E;">+40%</div><div class="l">Domain Authority Growth Measured</div></div>
+      <div class="stat-box"><div class="n" style="color:#4A90D9;">20%</div><div class="l">Content Driving 80% of Recovery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD MOCKUP -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="color:#4A90D9;">02 · The Dashboard</div>
+    <h2 class="section-title fade-up">Built in Tableau.<br><em style="color:#4A90D9;">Tracking a $3 CPC recovery.</em></h2>
+
+    <div class="tableau-wrap fade-up">
+      <!-- Header -->
+      <div class="tab-header">
+        <div class="tab-logo">T</div>
+        <div class="tab-workbook">Holidify Travel Recovery Intelligence · FY2022-2024</div>
+        <div class="tab-sheets">
+          <div class="tab-sheet active">Overview</div>
+          <div class="tab-sheet">Destination ROI</div>
+          <div class="tab-sheet">Team Performance</div>
+          <div class="tab-sheet">Keyword Clusters</div>
+          <div class="tab-sheet">Content Velocity</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="tab-toolbar">
+        <div class="tool-btn">&#9654; Present</div>
+        <div class="tool-btn">&#8635; Refresh</div>
+        <div class="tool-sep"></div>
+        <div class="tool-btn">&#128269; Filter</div>
+        <div class="filter-pill">Date: Jan 2022 - Dec 2024</div>
+        <div class="filter-pill">Region: All Markets</div>
+        <div class="filter-pill">Type: Organic Only</div>
+        <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#5A6A88;">Last updated: Dec 31 2024</div>
+      </div>
+
+      <!-- Body -->
+      <div class="tab-body">
+
+        <!-- Organic traffic trend - span 2 -->
+        <div class="tab-panel span2">
+          <div class="tp-title">Monthly Organic Sessions - Recovery Trajectory (Jan 2022 - Dec 2024)</div>
+          <svg class="line-chart-svg" viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="orgGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4A90D9" stop-opacity=".25"/>
+                <stop offset="100%" stop-color="#4A90D9" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="affGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity=".2"/>
+                <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid -->
+            <line x1="0" y1="24" x2="740" y2="24" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
+            <line x1="0" y1="48" x2="740" y2="48" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
+            <line x1="0" y1="72" x2="740" y2="72" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
+            <line x1="0" y1="96" x2="740" y2="96" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
+            <!-- Organic sessions line -->
+            <path d="M10,108 L40,104 L71,100 L101,97 L132,94 L162,90 L193,85 L223,80 L254,75 L284,69 L315,62 L345,56 L376,50 L406,45 L437,40 L467,35 L498,30 L528,25 L559,20 L589,16 L620,13 L650,10 L681,8 L711,6 L740,5"
+              stroke="#4A90D9" stroke-width="1.8" fill="none"/>
+            <path d="M10,108 L40,104 L71,100 L101,97 L132,94 L162,90 L193,85 L223,80 L254,75 L284,69 L315,62 L345,56 L376,50 L406,45 L437,40 L467,35 L498,30 L528,25 L559,20 L589,16 L620,13 L650,10 L681,8 L711,6 L740,5 L740,110 L10,110Z"
+              fill="url(#orgGrad)"/>
+            <!-- Domain authority line -->
+            <path d="M10,106 L71,102 L132,98 L193,93 L254,87 L315,80 L376,72 L437,64 L498,55 L559,46 L620,38 L681,30 L740,22"
+              stroke="#22C55E" stroke-width="1.5" fill="none" stroke-dasharray="4,2"/>
+            <!-- Annotation: pandemic recovery -->
+            <line x1="162" y1="10" x2="162" y2="110" stroke="rgba(232,96,44,.3)" stroke-width=".8" stroke-dasharray="2,2"/>
+            <text x="165" y="18" font-family="monospace" font-size="5.5" fill="#E8602C">Pandemic Low</text>
+            <!-- Annotation: milestone -->
+            <line x1="498" y1="10" x2="498" y2="110" stroke="rgba(74,144,217,.3)" stroke-width=".8" stroke-dasharray="2,2"/>
+            <text x="501" y="18" font-family="monospace" font-size="5.5" fill="#4A90D9">50% Recovery Milestone</text>
+            <!-- Y axis labels -->
+            <text x="0" y="28" font-family="monospace" font-size="5" fill="#5A6A88">4M</text>
+            <text x="0" y="52" font-family="monospace" font-size="5" fill="#5A6A88">3M</text>
+            <text x="0" y="76" font-family="monospace" font-size="5" fill="#5A6A88">2M</text>
+            <text x="0" y="100" font-family="monospace" font-size="5" fill="#5A6A88">1M</text>
+            <!-- X labels -->
+            <text x="10" y="118" font-family="monospace" font-size="5" fill="#5A6A88">Jan '22</text>
+            <text x="243" y="118" font-family="monospace" font-size="5" fill="#5A6A88">Jan '23</text>
+            <text x="488" y="118" font-family="monospace" font-size="5" fill="#5A6A88">Jan '24</text>
+            <text x="700" y="118" font-family="monospace" font-size="5" fill="#5A6A88">Dec '24</text>
+            <!-- Legend -->
+            <rect x="550" y="5" width="8" height="2" fill="#4A90D9" rx="1"/>
+            <text x="561" y="9" font-family="monospace" font-size="5" fill="#8A9BB8">Organic Sessions</text>
+            <line x1="620" y1="7" x2="628" y2="7" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="3,1"/>
+            <text x="632" y="9" font-family="monospace" font-size="5" fill="#8A9BB8">Domain Authority</text>
+          </svg>
+        </div>
+
+        <!-- Content ROI score table -->
+        <div class="tab-panel">
+          <div class="tp-title">Content ROI Score by Category (Top 10)</div>
+          <table class="score-table">
+            <tr><th>Content Category</th><th>ROI Score</th><th>Sessions</th><th>Conv %</th></tr>
+            <tr>
+              <td style="color:#E8F4FF;">International Destinations</td>
+              <td><span class="score-bar" style="width:52px;background:#4A90D9;"></span>94</td>
+              <td>892K</td><td style="color:#22C55E;">4.2%</td>
+            </tr>
+            <tr>
+              <td style="color:#E8F4FF;">Honeymoon Guides</td>
+              <td><span class="score-bar" style="width:47px;background:#4A90D9;"></span>88</td>
+              <td>634K</td><td style="color:#22C55E;">5.8%</td>
+            </tr>
+            <tr>
+              <td style="color:#E8F4FF;">Budget Travel India</td>
+              <td><span class="score-bar" style="width:42px;background:#22C55E;"></span>79</td>
+              <td>1.2M</td><td>2.1%</td>
+            </tr>
+            <tr>
+              <td>Road Trips</td>
+              <td><span class="score-bar" style="width:35px;background:#22C55E;"></span>66</td>
+              <td>487K</td><td>1.9%</td>
+            </tr>
+            <tr>
+              <td>Hotel Reviews</td>
+              <td><span class="score-bar" style="width:28px;background:#F2C811;"></span>53</td>
+              <td>341K</td><td style="color:#22C55E;">6.4%</td>
+            </tr>
+            <tr>
+              <td>Weekend Getaways</td>
+              <td><span class="score-bar" style="width:24px;background:#F2C811;"></span>45</td>
+              <td>298K</td><td>1.4%</td>
+            </tr>
+            <tr>
+              <td style="color:#E8602C;">Generic India Travel</td>
+              <td><span class="score-bar" style="width:12px;background:#E8602C;"></span>22</td>
+              <td>2.1M</td><td style="color:#E8602C;">0.3%</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Team performance v-bars -->
+        <div class="tab-panel">
+          <div class="tp-title">Content Team Recovery Score by Region</div>
+          <div class="v-bars" style="padding-bottom:18px;">
+            <div class="v-bar" style="height:92%;background:linear-gradient(to top,#4A90D9,rgba(74,144,217,.6));"><div class="v-bar-lbl">South India</div></div>
+            <div class="v-bar" style="height:84%;background:linear-gradient(to top,#4A90D9,rgba(74,144,217,.5));"><div class="v-bar-lbl">ME Content</div></div>
+            <div class="v-bar" style="height:79%;background:linear-gradient(to top,#22C55E,rgba(34,197,94,.6));"><div class="v-bar-lbl">Himalayas</div></div>
+            <div class="v-bar" style="height:71%;background:linear-gradient(to top,#22C55E,rgba(34,197,94,.5));"><div class="v-bar-lbl">Rajasthan</div></div>
+            <div class="v-bar" style="height:66%;background:linear-gradient(to top,#4A90D9,rgba(74,144,217,.4));"><div class="v-bar-lbl">Goa</div></div>
+            <div class="v-bar" style="height:61%;background:linear-gradient(to top,#F2C811,rgba(242,200,17,.5));"><div class="v-bar-lbl">Kerala</div></div>
+            <div class="v-bar" style="height:54%;background:linear-gradient(to top,#F2C811,rgba(242,200,17,.4));"><div class="v-bar-lbl">NE India</div></div>
+            <div class="v-bar" style="height:48%;background:linear-gradient(to top,#E8602C,rgba(232,96,44,.6));"><div class="v-bar-lbl">UP / Bihar</div></div>
+            <div class="v-bar" style="height:39%;background:linear-gradient(to top,#E8602C,rgba(232,96,44,.5));"><div class="v-bar-lbl">Generic</div></div>
+          </div>
+        </div>
+
+        <!-- Monthly heatmap -->
+        <div class="tab-panel span2">
+          <div class="tp-title">Organic Session Heatmap by Month and Content Type (2023-2024)</div>
+          <div style="display:flex;gap:.3rem;margin-bottom:.3rem;">
+            <div style="width:100px;flex-shrink:0;"></div>
+            <div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:1px;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Jan</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Feb</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Mar</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Apr</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">May</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Jun</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Jul</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Aug</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Sep</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Oct</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Nov</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.48rem;color:#5A6A88;text-align:center;">Dec</div>
+            </div>
+          </div>
+          <!-- Heatmap rows -->
+          <script>
+          const hmData = [
+            {lbl:"Intl Destinations", vals:[20,22,35,45,60,65,70,72,75,80,85,92]},
+            {lbl:"Honeymoon", vals:[40,75,80,45,30,25,20,18,35,50,65,72]},
+            {lbl:"Budget India", vals:[55,58,60,62,65,68,70,65,62,60,58,55]},
+            {lbl:"Road Trips", vals:[30,32,55,65,45,35,60,70,55,40,35,30]},
+            {lbl:"Hotel Reviews", vals:[45,48,50,52,55,50,45,45,50,55,58,62]},
+          ];
+          const palette = (v) => {
+            if(v>=80) return 'rgba(74,144,217,.85)';
+            if(v>=60) return 'rgba(74,144,217,.55)';
+            if(v>=45) return 'rgba(74,144,217,.3)';
+            if(v>=30) return 'rgba(74,144,217,.15)';
+            return 'rgba(74,144,217,.06)';
+          };
+          document.write('<div style="display:flex;flex-direction:column;gap:1px;">');
+          hmData.forEach(row => {
+            document.write('<div style="display:flex;gap:.3rem;align-items:center;">');
+            document.write(`<div style="width:100px;font-family:monospace;font-size:.5rem;color:#5A6A88;text-align:right;padding-right:.4rem;flex-shrink:0;">${row.lbl}</div>`);
+            document.write('<div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:1px;">');
+            row.vals.forEach(v => {
+              document.write(`<div style="height:16px;background:${palette(v)};position:relative;" title="${v}"></div>`);
+            });
+            document.write('</div></div>');
+          });
+          document.write('</div>');
+          </script>
+          <!-- Legend -->
+          <div style="display:flex;gap:.6rem;align-items:center;margin-top:.6rem;justify-content:flex-end;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:#5A6A88;">Low</span>
+            <div style="width:12px;height:8px;background:rgba(74,144,217,.06);"></div>
+            <div style="width:12px;height:8px;background:rgba(74,144,217,.15);"></div>
+            <div style="width:12px;height:8px;background:rgba(74,144,217,.3);"></div>
+            <div style="width:12px;height:8px;background:rgba(74,144,217,.55);"></div>
+            <div style="width:12px;height:8px;background:rgba(74,144,217,.85);"></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:#5A6A88;">High</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Status bar -->
+      <div class="tab-statusbar">
+        <div class="status-item">Rows: <span>24 months × 15 teams × 850 content items</span></div>
+        <div class="status-item">Marks: <span>Active view</span></div>
+        <div class="status-item">Data source: <span>Multi-source (GSC, GA4, SEMrush, Ahrefs, CRM)</span></div>
+        <div style="margin-left:auto;" class="status-item">Built by: <span>Shalaka Sen · Stuart School of Business</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA SOURCES -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="color:#4A90D9;">03 · Data Architecture</div>
+    <h2 class="section-title fade-up">Four sources.<br><em style="color:#4A90D9;">One unified view.</em></h2>
+    <div class="source-grid fade-up">
+      <div class="source-card">
+        <div class="source-icon">🔍</div>
+        <div class="source-name">Google Search Console</div>
+        <div class="source-desc">Organic impression, click, and ranking data by URL and keyword. Core source for measuring SEO recovery velocity and keyword rank improvement over time.</div>
+        <div class="source-field">Dimensions: query, page, country, device, date</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">📊</div>
+        <div class="source-name">Google Analytics 4</div>
+        <div class="source-desc">Session, engagement, and conversion data. Used to calculate affiliate click-through rate, bounce rate, time-on-page, and destination-level booking referral rate.</div>
+        <div class="source-field">Dimensions: source/medium, landing page, event type, geo</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">📈</div>
+        <div class="source-name">SEMrush + Ahrefs</div>
+        <div class="source-desc">Domain authority tracking, keyword difficulty benchmarking, and competitor gap analysis. Tracked 40% domain authority growth across the recovery period.</div>
+        <div class="source-field">Dimensions: DA score, keyword rank, backlink count, visibility</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🗂️</div>
+        <div class="source-name">CMS + Editorial Records</div>
+        <div class="source-desc">Content production cost, publish date, assigned team, and content category. Combined with traffic data to calculate cost-per-qualified-session as the primary ROI metric.</div>
+        <div class="source-field">Dimensions: content_id, team, category, publish_date, cost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT ROI METHODOLOGY -->
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="color:#4A90D9;">04 · The Methodology</div>
+    <h2 class="section-title fade-up">The content ROI<br><em style="color:#4A90D9;">scoring model.</em></h2>
+    <p class="lead fade-up">Rather than treating every page equally by sessions alone, the dashboard created a composite ROI score combining four signals - making it possible to find content that had high traffic but poor conversion vs content with moderate traffic but high affiliate revenue.</p>
+    <div class="cards-grid two-col fade-up" style="margin-top: 2rem;">
+      <div class="card" style="border-top:2px solid #4A90D9;">
+        <div class="card-meta" style="color:#4A90D9;">Score Component 1 of 4</div>
+        <h4>Organic Session Velocity</h4>
+        <p>Week-on-week growth rate of organic sessions, smoothed over a 4-week rolling average to eliminate seasonal spikes. High weight for content demonstrating compound traffic growth over 3+ months.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #22C55E;">
+        <div class="card-meta" style="color:#22C55E;">Score Component 2 of 4</div>
+        <h4>Booking Referral Rate</h4>
+        <p>Click-to-affiliate conversion rate from each piece of content. Content that drove high sessions to hotel/activity booking pages, regardless of whether final booking happened on-platform, received high credit.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #F2C811;">
+        <div class="card-meta" style="color:#F2C811;">Score Component 3 of 4</div>
+        <h4>Keyword Rank Improvement</h4>
+        <p>Average improvement in target keyword rankings over the trailing 90-day period. Weighted higher for competitive keywords (KD 50+) to reflect effort efficiency of the content team.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #E8602C;">
+        <div class="card-meta">Score Component 4 of 4</div>
+        <h4>Cost Per Qualified Session</h4>
+        <p>Editorial production cost divided by sessions that met the qualified threshold (3+ minutes, 2+ pages, affiliate link click). Content with falling cost-per-qualified-session over time scored highest.</p>
+      </div>
+    </div>
+    <div class="insight fade-up" style="margin-top: 2rem; border-color:#4A90D9;">
+      <strong style="color:#4A90D9;">Key Insight from the Model</strong>
+      <p>International destinations and honeymoon guides scored highest on the ROI model despite representing only 18% of the content library. Generic India travel content represented 32% of all pages but scored in the bottom quartile - high session volume, near-zero affiliate conversion, and declining keyword rankings. Recommendation: concentrate editorial investment on the top 2 categories and selectively prune or redirect the generic content cluster.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">05 · Skills Demonstrated</div>
+    <div class="skills-wrap fade-up">
+      <span class="skill-pill analytics">Tableau Desktop</span>
+      <span class="skill-pill analytics">Multi-Source Data Integration</span>
+      <span class="skill-pill analytics">Custom ROI Scoring Model</span>
+      <span class="skill-pill analytics">SEO Analytics</span>
+      <span class="skill-pill analytics">Google Search Console</span>
+      <span class="skill-pill analytics">Google Analytics 4</span>
+      <span class="skill-pill analytics">Time-Series Analysis</span>
+      <span class="skill-pill analytics">Content Performance Analytics</span>
+      <span class="skill-pill">Travel Industry Analytics</span>
+      <span class="skill-pill">Affiliate Performance Tracking</span>
+      <span class="skill-pill">KPI Framework Design</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">Back to Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('progress').style.width=(document.documentElement.scrollTop/(document.documentElement.scrollHeight-document.documentElement.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

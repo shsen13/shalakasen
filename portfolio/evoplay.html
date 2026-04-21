@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvoPlay  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:#060C08;">
+  <div class="cs-hero-bg">EV</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Startup Founder · Mental Health · AI + Gaming</div>
+    <h1>EvoPlay</h1>
+    <p class="cs-tagline">Founder of EvoPlay  - an original mental health-focused board game company integrating AI personalization for adaptive gameplay. Founded in Bangalore (2023), currently expanding as an AI-driven platform in collaboration with Kaplan Institute's Startup Studio at Illinois Tech.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Period</label><span>2023 - Present · Bangalore & Chicago</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">Overview</div>
+    <h2 class="section-title fade-up">What I <em>delivered.</em></h2>
+    <div class="cards-grid two-col fade-up">
+      <div class="card"><div class="card-top"></div><h4>The Product</h4><p>EvoPlay is a tabletop game designed around mental health themes  - promoting emotional awareness, coping strategies, and self-reflection through gameplay. AI personalization adapts the game's narrative and challenges based on player responses, creating a unique experience each time.</p></div><div class="card"><div class="card-top"></div><h4>What I've Built</h4><p>Conducted audience research and iterative game nights in Bangalore to identify and refine target demographics. Expanded the brand concept into an AI-powered platform using machine learning to enhance gameplay and engagement. Currently collaborating with Kaplan Institute's Startup Studio and a faculty advisor to develop business strategy and prepare investor pitch for 2026 launch.</p></div>
+    </div>
+    
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">Skills Demonstrated</div>
+    <div class="skills-wrap fade-up"><span class="skill-pill">Startup Founding</span><span class="skill-pill">Product Development</span><span class="skill-pill">Audience Research</span><span class="skill-pill">AI Product Strategy</span><span class="skill-pill">Pitch Development</span><span class="skill-pill">Mental Health Marketing</span><span class="skill-pill">Game Design</span></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

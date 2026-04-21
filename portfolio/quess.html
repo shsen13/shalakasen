@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quess GCC  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:var(--navy2);">
+  <div class="cs-hero-bg">QU</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">B2B · LinkedIn Strategy · GCC / Tech</div>
+    <h1>Quess GCC</h1>
+    <p class="cs-tagline">LinkedIn B2B content strategy for Quess GCC  - an end-to-end Global Capability Centre transformation partner for mid-sized global firms  - positioning them as a thought leader for C-suite decision-makers considering GCC setup in India.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Period</label><span>2024-2025</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">Overview</div>
+    <h2 class="section-title fade-up">What I <em>delivered.</em></h2>
+    <div class="cards-grid two-col fade-up">
+      <div class="card"><div class="card-top"></div><h4>Quess GCC Offering</h4><p>Quess GCC is powered by Origint  - an embedded delivery engine that enables 40-50% faster GCC setup vs traditional approaches. Setup to steady-state: infrastructure, talent, compliance, governance. Single accountability for the entire transformation journey.</p></div><div class="card"><div class="card-top"></div><h4>Platform & Audience Strategy</h4><p>LinkedIn as the primary channel targeting: enterprise C-suite decision makers considering GCC formation, HR and operations leaders, and international firms exploring India expansion. Content mix: thought leadership, case studies, market context posts, and founder-led insights.</p></div>
+    </div>
+    
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">Skills Demonstrated</div>
+    <div class="skills-wrap fade-up"><span class="skill-pill">B2B LinkedIn Strategy</span><span class="skill-pill">Technology Marketing</span><span class="skill-pill">GCC / Offshoring Marketing</span><span class="skill-pill">Thought Leadership Content</span><span class="skill-pill">Content Strategy</span></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

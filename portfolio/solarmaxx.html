@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarMaxx  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:#080E18;">
+  <div class="cs-hero-bg">SO</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">B2B · LinkedIn Strategy · Solar Energy</div>
+    <h1>SolarMaxx</h1>
+    <p class="cs-tagline">Full LinkedIn strategy for a growing Indian solar energy solutions company  - covering brand audit, audience analysis, strategic objectives, content pillars, posting framework, KPI structure, and a commercial scope proposal worth INR 2.5L/month.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Period</label><span>2024-2025</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">Overview</div>
+    <h2 class="section-title fade-up">What I <em>delivered.</em></h2>
+    <div class="cards-grid two-col fade-up">
+      <div class="card"><div class="card-top"></div><h4>Strategic Objectives</h4><p>Three pillars: (1) Elevate Brand Authority  - position SolarMaxx as the go-to expert in sustainable energy solutions. (2) Drive Qualified Leads  - generate high-intent inquiries from residential, commercial, and industrial segments. (3) Support Business Goals  - directly contribute to North India expansion targets.</p></div><div class="card"><div class="card-top"></div><h4>Content & Commercial Framework</h4><p>Monthly content calendar with 6 static posts, 3 carousels, 2 LinkedIn polls, 2 LinkedIn articles, 2 short videos (15-20s), and daily ORM. Monthly report and analysis included. Scope: INR 2.5L/month base retainer + additional deliverables (newsletters, case studies, whitepapers) at INR 1.08L.</p></div>
+    </div>
+    
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">Skills Demonstrated</div>
+    <div class="skills-wrap fade-up"><span class="skill-pill">LinkedIn B2B Strategy</span><span class="skill-pill">Solar / Clean Energy Marketing</span><span class="skill-pill">Content Strategy</span><span class="skill-pill">Lead Generation</span><span class="skill-pill">Commercial Scoping</span><span class="skill-pill">Audience Analysis</span></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

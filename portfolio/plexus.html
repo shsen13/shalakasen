@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plexus Neuro Centre  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:#060F18;">
+  <div class="cs-hero-bg">PL</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Healthcare · Event Campaign · MarCom</div>
+    <h1>Plexus Neuro Centre</h1>
+    <p class="cs-tagline">Full MarCom suite for World Autism Awareness Day event (April 2025)  - campaign concept, messaging framework, social media assets, and paid ad copy targeting parents and caregivers across Bangalore.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Period</label><span>April 2025</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">Overview</div>
+    <h2 class="section-title fade-up">What I <em>delivered.</em></h2>
+    <div class="cards-grid two-col fade-up">
+      <div class="card"><div class="card-top"></div><h4>Campaign Concept: U & I for Autism</h4><p>Developed the creative platform  - "When U & I come together, autism becomes AU+ISM." A linguistic and emotional play that positioned the campaign around collective action and understanding rather than problem-framing. Messaging: autism isn't a puzzle to be solved  - it's a perspective to be understood.</p></div><div class="card"><div class="card-top"></div><h4>Full MarCom Suite</h4><p>Pre-event flyer, Instagram/Facebook static posts, carousel posts, paid ad copy (3 variants), event registration flow CTAs. All assets designed for two audiences: parents/caregivers seeking early intervention guidance, and the general public for awareness.</p></div>
+    </div>
+    
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">Skills Demonstrated</div>
+    <div class="skills-wrap fade-up"><span class="skill-pill">Event Campaign Strategy</span><span class="skill-pill">Healthcare Marketing</span><span class="skill-pill">Social Media Copywriting</span><span class="skill-pill">Ad Copy</span><span class="skill-pill">Campaign Concepting</span><span class="skill-pill">MarCom Production</span></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

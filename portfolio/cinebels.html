@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinebels  - 25 Years  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:var(--navy2);">
+  <div class="cs-hero-bg">25</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Brand Activation · Anniversary Campaign · HNI Engagement</div>
+    <h1>Cinebels<br><em>25 Years</em></h1>
+    <p class="cs-tagline">Full anniversary campaign concept for a premium home audio brand celebrating 25 years  - including HNI engagement activations, limited edition product launches, experiential events, and a Spotify collaboration strategy.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Client</label><span>Cinebels</span></div>
+      <div class="cs-meta-item"><label>Milestone</label><span>25th Anniversary Campaign</span></div>
+      <div class="cs-meta-item"><label>Category</label><span>Premium Home Audio / HNI</span></div>
+      <div class="cs-meta-item"><label>Deliverables</label><span>Campaign concepts · Execution plans · Costing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">01 · The Vision</div>
+    <h2 class="section-title fade-up">25 years of sound.<br><em>Celebrated in style.</em></h2>
+    <p class="lead fade-up">Cinebels needed a full anniversary activation strategy that would engage their existing high-net-worth customers, generate buzz for new audiences, and celebrate 25 years of audio excellence across multiple touchpoints. The brief covered digital activations, product launches, experiential events, and strategic partnership concepts.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">02 · Campaign Activations</div>
+    <h2 class="section-title fade-up">Five ideas for<br><em>a landmark year.</em></h2>
+    <div class="cards-grid fade-up">
+      <div class="card"><div class="card-top" style="background:#7C3AED;"></div><h4>HNI Home Theatre Testimonials</h4><p>Gift loyal customers a premium 25th anniversary hamper (limited edition branded items, service coupon, personalised handwritten note). In return, customers shoot video bytes showcasing their Cinebels home theatre setups. Released across Instagram, Facebook, and YouTube  - turning loyal HNIs into brand advocates. Timeline: 2-3 weeks. Execution includes Arjun (founder's son) and Mr. Sanjay (founder) personal video bytes to reinforce brand legacy.</p></div>
+      <div class="card"><div class="card-top amber"></div><h4>Cinebels SoundStage 25  - Live Event</h4><p>Immersive audio live sessions at the Cinebels experience centre featuring concert-quality playback of a live performance. Ticketed via Google Form registration. Social media collateral boosted to drive registrations. Special invite list: guest speakers, audio influencers, and press. Program: MC, product demo, expert talk, live performance. Creates premium, sharable experiences that build brand desirability.</p></div>
+      <div class="card"><div class="card-top"></div><h4>Limited Edition Silver Bluetooth Speakers</h4><p>"25th Anniversary Series"  - Bluetooth speakers blending classic Cinebels design with modern acoustics. Silver-plated to mark the silver anniversary milestone. Giveaway of a special edition unit through social media contest. Teaser campaign → influencer collaborations → high-impact launch event. Positioned as collector's items with legacy and innovation combined.</p></div>
+      <div class="card"><div class="card-top green"></div><h4>Cinebels x Spotify Collaboration</h4><p>Curated "Cinebels Classics: 25 Years of Sound" playlists on Spotify. Bundle Cinebels products with Spotify Premium discounts (25-month offer). Featured artist sessions highlighting how Cinebels audio enhances music creation. Audio influencer partnerships. Social announcement + user-generated content around favourite listening moments. Timeline: 15-30 days to execute.</p></div>
+      <div class="card"><div class="card-top amber"></div><h4>Silver Ticket HNI Draw</h4><p>60 "Silver Tickets" issued to HNIs for an exclusive draw. Gratification 1: a favourite concert experience at the Cinebels experience room with up to 4 guests. Gratification 2: chance to win a premium Klipsch Heritage line speaker. All participants receive a Heritage line discount. Silver Ticket reveal, winner announcement, and full experience captured as social content.</p></div>
+      <div class="card"><div class="card-top" style="background:#7C3AED;"></div><h4>25% Anniversary Sale</h4><p>25% discount on select products  - one product category featured each week for 25 weeks. Social media, email, and in-store signage driving repeat visits throughout the campaign period. Creates sustained engagement rather than a one-time event.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">03 · Skills Demonstrated</div>
+    <div class="skills-wrap fade-up">
+      <span class="skill-pill">Anniversary Campaign Strategy</span>
+      <span class="skill-pill">HNI Customer Engagement</span>
+      <span class="skill-pill">Experiential Marketing</span>
+      <span class="skill-pill">Brand Partnership Strategy (Spotify)</span>
+      <span class="skill-pill">Limited Edition Product Launch</span>
+      <span class="skill-pill">Social Media Activation</span>
+      <span class="skill-pill">UGC Campaign Design</span>
+      <span class="skill-pill">Event Marketing</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

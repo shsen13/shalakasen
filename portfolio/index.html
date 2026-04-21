@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalaka Sen - Marketing Analytics and Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+<style>
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,var(--teal),var(--coral));width:0;z-index:999;}
+.hero-section{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3rem;padding-top:5rem;position:relative;overflow:hidden;}
+.hero-section::after{content:'';position:absolute;right:0;top:0;bottom:0;width:50%;background:var(--ink2);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);z-index:0;}
+.hero-left{position:relative;z-index:1;}
+.hero-right{position:relative;z-index:1;padding-left:3rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;padding:.35rem .9rem;margin-bottom:2rem;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3.5rem,6.5vw,7rem);font-weight:800;line-height:.9;letter-spacing:-.03em;color:var(--white);margin-bottom:.2em;}
+.hero h1 em{font-style:italic;color:var(--teal);font-weight:400;}
+.hero-subtitle{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 1rem;border-left:2px solid var(--teal);padding-left:1rem;}
+.hero-desc{font-size:1.05rem;color:var(--slate);max-width:480px;line-height:1.8;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-primary{background:var(--teal);color:var(--ink);padding:.75rem 2rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all .2s;}
+.btn-primary:hover{background:var(--teal2);}
+.btn-outline{border:1.5px solid var(--border-teal);color:var(--teal);padding:.75rem 2rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+.btn-outline:hover{background:rgba(0,201,167,.08);}
+.hero-stats{display:flex;gap:2.5rem;}
+.hero-stat .n{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--teal);line-height:1;}
+.hero-stat .n.c{color:var(--coral);}
+.hero-stat .l{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+.hero-tags{display:flex;flex-direction:column;gap:.7rem;}
+.hero-tag{display:flex;align-items:center;gap:.8rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--muted);}
+.hero-tag::before{content:'';width:20px;height:1px;background:var(--teal);}
+.hero-tag.coral::before{background:var(--coral);}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;margin-top:4rem;}
+.about-p{font-size:1rem;color:var(--slate);line-height:1.9;margin-bottom:1.5rem;}
+.about-p strong{color:var(--white);font-weight:500;}
+.about-p em{color:var(--teal);font-style:italic;}
+.aside-block{margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border);}
+.aside-block:last-child{border-bottom:none;padding:0;margin:0;}
+.aside-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.8rem;}
+.aside-block p{font-size:.9rem;color:var(--slate);line-height:1.75;}
+.aside-big{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;color:var(--teal);line-height:1;}
+.skills-4grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:3rem;}
+.skill-col{background:var(--card);padding:2rem;}
+.skill-col h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--border-teal);}
+.skill-list{display:flex;flex-direction:column;gap:.4rem;}
+.skill-item{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.07em;color:var(--muted);padding:.35rem .6rem;background:var(--ink2);transition:all .2s;cursor:default;}
+.skill-item:hover{background:rgba(0,201,167,.07);color:var(--teal);}
+.skill-item.a{color:var(--teal);}
+.exp-timeline{position:relative;margin-top:4rem;}
+.exp-line{position:absolute;left:155px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--teal),rgba(0,201,167,0.05));}
+.exp-item{display:grid;grid-template-columns:155px 1fr;gap:3rem;margin-bottom:3.5rem;position:relative;}
+.exp-dot{position:absolute;left:148px;top:8px;width:15px;height:15px;border-radius:50%;border:2px solid var(--teal);background:var(--ink);}
+.exp-dot.current{background:var(--teal);}
+.exp-meta{text-align:right;padding-top:4px;}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--muted);line-height:1.6;}
+.exp-loc{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.08em;color:rgba(107,120,153,.6);margin-top:.3rem;}
+.exp-company{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:.2rem;}
+.exp-role{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;}
+.exp-desc{font-size:.9rem;color:var(--slate);line-height:1.8;margin-bottom:1.2rem;}
+.metric-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.metric-chip{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:.07em;padding:.25rem .6rem;border:1px solid var(--border-teal);color:var(--teal);}
+.exp-sector{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;background:rgba(0,201,167,.06);color:var(--teal);margin-bottom:.8rem;display:inline-block;border:1px solid var(--border-teal);}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:3rem;}
+.filter-btn{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--border);color:var(--muted);background:none;cursor:pointer;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{border-color:var(--teal);color:var(--teal);background:rgba(0,201,167,.05);}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.project-card{background:var(--card);position:relative;overflow:hidden;cursor:pointer;transition:background .3s;}
+.project-card:hover{background:var(--card2);}
+.project-card.hidden{display:none;}
+.project-card.featured{grid-column:span 2;}
+.card-body{padding:1.8rem;}
+.card-top-bar{height:2px;background:linear-gradient(to right,var(--teal),transparent);}
+.card-top-bar.coral{background:linear-gradient(to right,var(--coral),transparent);}
+.card-top-bar.gold{background:linear-gradient(to right,var(--gold),transparent);}
+.card-top-bar.blue{background:linear-gradient(to right,#4A90D9,transparent);}
+.card-top-bar.purple{background:linear-gradient(to right,#7C3AED,transparent);}
+.card-top-bar.amber{background:linear-gradient(to right,#D97706,transparent);}
+.card-tags-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem;}
+.ctag{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.09em;text-transform:uppercase;padding:.18rem .5rem;border:1px solid var(--border);color:var(--muted);}
+.ctag.hl{border-color:var(--teal);color:var(--teal);}
+.ctag.analytics{border-color:rgba(0,201,167,.4);color:var(--teal);background:rgba(0,201,167,.04);}
+.card-client{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem;}
+.card-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--white);line-height:1.25;margin-bottom:.7rem;}
+.project-card.featured .card-title{font-size:1.6rem;}
+.card-desc{font-size:.86rem;color:var(--slate);line-height:1.75;margin-bottom:1.2rem;}
+.card-metrics-row{display:flex;flex-wrap:wrap;gap:.8rem;padding-top:.9rem;border-top:1px solid var(--border);}
+.card-metric .n{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);}
+.card-metric span{display:block;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.08em;color:var(--muted);}
+.card-award{display:inline-flex;align-items:center;gap:.4rem;background:var(--teal);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;margin-bottom:.8rem;font-weight:500;}
+.card-award.coral{background:var(--coral);color:#fff;}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:3rem;}
+.edu-card{background:var(--card);padding:2rem 2.2rem;border-left:2px solid transparent;}
+.edu-card.current{border-left-color:var(--teal);}
+.edu-year{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;margin-bottom:.8rem;}
+.edu-degree{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:.3rem;}
+.edu-school{font-size:.9rem;color:var(--slate);}
+.edu-gpa{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.08em;color:var(--muted);margin-top:.5rem;}
+.stem-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,201,167,.08);color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;margin-top:.8rem;border:1px solid var(--border-teal);}
+.course-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.course-tag{font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:.22rem .6rem;background:var(--ink2);color:var(--muted);}
+.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem;}
+.extra-card{background:var(--card);padding:1.5rem;transition:background .3s;}
+.extra-card:hover{background:var(--card2);}
+.extra-icon{font-size:1.5rem;margin-bottom:.8rem;}
+.extra-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--white);margin-bottom:.3rem;}
+.extra-sub{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--teal);text-transform:uppercase;margin-bottom:.6rem;}
+.extra-desc{font-size:.84rem;color:var(--slate);line-height:1.7;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem;}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;border:1px solid var(--border);color:var(--slate);text-decoration:none;transition:all .2s;margin-bottom:.8rem;}
+.contact-link:hover{border-color:var(--teal);color:var(--white);}
+.contact-link .li{font-size:1.2rem;width:1.5rem;flex-shrink:0;}
+.contact-link .ll{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.15rem;}
+.contact-link .lv{font-size:.9rem;}
+.avail-box{padding:2rem;background:rgba(0,201,167,.05);border:1px solid var(--border-teal);margin-bottom:1.5rem;}
+.avail-box h4{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:.8rem;}
+.avail-box p{font-size:.88rem;color:var(--slate);line-height:1.7;}
+.avail-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.avail-tag{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .65rem;border:1px solid var(--border-teal);color:var(--teal);}
+.role-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.role-tag{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.3rem .7rem;border:1px solid var(--border);color:var(--muted);}
+.nav-links-list{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links-list a{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links-list a:hover{color:var(--teal);}
+.nav-cta-btn{background:var(--teal)!important;color:var(--ink)!important;padding:.4rem 1.1rem!important;font-weight:500!important;}
+@media(max-width:900px){
+  .hero-section{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;}
+  .hero-section::after{display:none;}
+  .hero-right{padding-left:0;margin-top:3rem;}
+  .about-grid,.contact-grid,.edu-grid{grid-template-columns:1fr;}
+  .skills-4grid{grid-template-columns:1fr 1fr;}
+  .projects-grid{grid-template-columns:1fr;}
+  .project-card.featured{grid-column:1;}
+  .extra-grid{grid-template-columns:1fr 1fr;}
+  .exp-line{left:0;}
+  .exp-item{grid-template-columns:1fr;padding-left:1.5rem;}
+  .exp-meta{text-align:left;}
+  .exp-dot{left:-7px;}
+  .nav-links-list{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+  <ul class="nav-links-list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta-btn">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero-section">
+  <div class="hero-left">
+    <div class="hero-badge">Chicago, IL · STEM OPT Eligible</div>
+    <div class="hero"><h1>Shalaka<br><em>Sen</em></h1></div>
+    <div class="hero-subtitle">Marketing Analytics · Integrated Strategy · Digital Growth</div>
+    <p class="hero-desc">8 years of integrated marketing across India's fastest-growing platforms, now combining campaign expertise with marketing analytics at Stuart School of Business, Illinois Tech. I build strategies rooted in data and brought to life through story.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="https://www.linkedin.com/in/shalakasen/" target="_blank" class="btn-outline">LinkedIn</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n">8</div><div class="l">Years Experience</div></div>
+      <div class="hero-stat"><div class="n c">15+</div><div class="l">Brands Managed</div></div>
+      <div class="hero-stat"><div class="n">759K</div><div class="l">Audience Managed</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tags">
+      <div class="hero-tag" style="color:var(--teal);">Marketing Analytics · SQL · Tableau · PowerBI</div>
+      <div class="hero-tag" style="color:var(--teal);">R · SAS · Excel Advanced · Statistical Analysis</div>
+      <div class="hero-tag">SEO and Organic Growth Strategy</div>
+      <div class="hero-tag">Integrated Campaign Planning</div>
+      <div class="hero-tag">B2B and B2C Brand Strategy</div>
+      <div class="hero-tag coral">AMA Chapter Founding President</div>
+      <div class="hero-tag coral">Startup Founder - EvoPlay</div>
+      <div class="hero-tag">Stuart School of Business · Illinois Tech</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">01 · About</div>
+    <h2 class="section-title fade-up">Where data meets<br><em>creative strategy.</em></h2>
+    <div class="about-grid">
+      <div class="fade-up">
+        <p class="about-p">I started as an architect - trained to think in systems, constraints, and human experience all at once. That foundation never left me. It moved into marketing, where <strong>building a brand requires the same precision</strong> as designing a space. Over 8 years across Bangalore, I drove growth for global travel platforms, managed CSR campaigns for India's largest foundations, pitched luxury jewellery strategies to HNI audiences, and oversaw 8 client accounts simultaneously.</p>
+        <p class="about-p">At <strong>Holidify.com</strong> I led a team of 30, driving a 50% organic traffic increase through rigorous SEO, SEM, and performance marketing. At <strong>Pink Lemonade Communications</strong> as Senior Digital Strategist, I consistently exceeded KPI and ROI targets by <em>20-60% across all accounts</em>.</p>
+        <p class="about-p">Now in Chicago, I am pursuing a <strong>Master's in Marketing Analytics at Illinois Tech's Stuart School of Business</strong>, building the SQL, statistical modelling, and data visualisation skills to bring analytics-backed precision to every campaign decision. I am the Founding President of the AMA Collegiate Chapter at Illinois Tech, a startup founder, and a 2nd-place winner at MindHack 2026.</p>
+        <p class="about-p">I am actively seeking <strong>marketing analytics, digital strategy, or integrated marketing roles</strong> in Chicago. My STEM OPT authorisation means I can contribute immediately without visa constraints.</p>
+      </div>
+      <div class="fade-up">
+        <div class="aside-block"><div class="aside-label">What I bring</div><p>The analytical fluency of a marketing data professional (SQL, Tableau, PowerBI, R) combined with 8 years of hands-on campaign execution. I bridge the gap between data and the human story it tells.</p></div>
+        <div class="aside-block"><div class="aside-label">Work authorisation (US)</div><p>International student on F-1 visa pursuing STEM-designated Masters. Eligible for STEM OPT - up to 3 years of work authorisation without employer sponsorship required.</p></div>
+        <div class="aside-block"><div class="aside-label">Career highlight</div><div class="aside-big">50%</div><p>organic traffic growth driven at Holidify.com, leading a team of 30 over a 5.5-year tenure.</p></div>
+        <div class="aside-block"><div class="aside-label">Based in</div><p>Chicago, IL · Open to hybrid and remote roles across North America</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section section-dark">
+  <div class="section-inner">
+    <div class="section-label fade-up">02 · Skills and Tools</div>
+    <h2 class="section-title fade-up">The full <em>toolkit.</em></h2>
+    <div class="skills-4grid fade-up">
+      <div class="skill-col"><h4>Analytics</h4><div class="skill-list"><div class="skill-item a">Google Analytics</div><div class="skill-item a">Google Search Console</div><div class="skill-item a">SQL</div><div class="skill-item a">PowerBI</div><div class="skill-item a">Tableau</div><div class="skill-item a">R</div><div class="skill-item a">SAS</div><div class="skill-item a">SEMrush / Ahrefs</div><div class="skill-item a">RivalIQ</div></div></div>
+      <div class="skill-col"><h4>Marketing</h4><div class="skill-list"><div class="skill-item">HubSpot CRM</div><div class="skill-item">WordPress</div><div class="skill-item">Mailchimp</div><div class="skill-item">SEO / SEM</div><div class="skill-item">Content Strategy</div><div class="skill-item">Integrated Campaigns</div><div class="skill-item">Influencer Marketing</div><div class="skill-item">Performance Marketing</div><div class="skill-item">Brand Strategy</div></div></div>
+      <div class="skill-col"><h4>Creative</h4><div class="skill-list"><div class="skill-item">Adobe Photoshop</div><div class="skill-item">Adobe Illustrator</div><div class="skill-item">Adobe Premiere Pro</div><div class="skill-item">Canva</div><div class="skill-item">Design Thinking</div><div class="skill-item">Campaign Concepting</div><div class="skill-item">Copywriting</div><div class="skill-item">Visual Storytelling</div></div></div>
+      <div class="skill-col"><h4>Data and Ops</h4><div class="skill-list"><div class="skill-item a">Excel (Advanced)</div><div class="skill-item a">Statistical Analysis</div><div class="skill-item a">A/B Testing</div><div class="skill-item a">KPI Dashboard Design</div><div class="skill-item">Database Design</div><div class="skill-item">Market Research</div><div class="skill-item">PowerPoint</div><div class="skill-item">Google Workspace</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">03 · Experience</div>
+    <h2 class="section-title fade-up">Eight years across<br><em>industries, at scale.</em></h2>
+    <p class="lead fade-up">From global travel platforms to luxury handloom, road safety to CSR - a track record of building strategies that drive measurable growth.</p>
+    <div class="exp-timeline fade-up">
+      <div class="exp-line"></div>
+      <div class="exp-item">
+        <div class="exp-meta"><div class="exp-period">Jul 2024<br>Jun 2025</div><div class="exp-loc">Bangalore, India</div></div>
+        <div class="exp-dot current"></div>
+        <div><div class="exp-sector">Integrated Marketing Agency</div><div class="exp-company">Pink Lemonade Communications</div><div class="exp-role">Senior Digital Strategist</div><p class="exp-desc">Led end-to-end marketing strategy for 8 clients simultaneously across luxury fashion, real estate, healthcare, B2B tech, and CSR. Drove consistent growth across Instagram, Facebook, and LinkedIn while exceeding all KPI and ROI targets. Spearheaded seasonal campaigns, influencer activations, and data-driven content strategy.</p><div class="metric-chips"><span class="metric-chip">+30% followers</span><span class="metric-chip">+40% brand awareness</span><span class="metric-chip">+35% conversions</span><span class="metric-chip">20-60% ROI uplift</span><span class="metric-chip">8 accounts</span></div></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta"><div class="exp-period">Nov 2018<br>May 2024</div><div class="exp-loc">Bangalore, India</div></div>
+        <div class="exp-dot"></div>
+        <div><div class="exp-sector">Global Travel Platform (B2C)</div><div class="exp-company">Holidify.com</div><div class="exp-role">Senior Content Manager</div><p class="exp-desc">Led a team of 30 across SEO, SEM, performance marketing, and organic content over a 5.5-year tenure. Headed the Middle East content vertical and supervised affiliate partnerships achieving a $3 CPC. Drove a 50% increase in organic traffic and 40% domain authority growth.</p><div class="metric-chips"><span class="metric-chip">+50% organic traffic</span><span class="metric-chip">+35% Google rankings</span><span class="metric-chip">+40% domain authority</span><span class="metric-chip">$3 CPC affiliate</span><span class="metric-chip">Team of 30</span></div></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta"><div class="exp-period">Apr 2018<br>Oct 2018</div><div class="exp-loc">Bangalore, India</div></div>
+        <div class="exp-dot"></div>
+        <div><div class="exp-sector">Digital Marketing Agency</div><div class="exp-company">The Words Edge</div><div class="exp-role">Social Media Strategist</div><p class="exp-desc">Managed social media and content strategy for six clients across IT, cloud computing, HR outsourcing, and publishing. Built YouTube content strategies that drove 45% viewership growth.</p><div class="metric-chips"><span class="metric-chip">+30% engagement</span><span class="metric-chip">+45% YouTube viewership</span><span class="metric-chip">6 clients</span></div></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta"><div class="exp-period">Jul 2017<br>Mar 2018</div><div class="exp-loc">Bangalore, India</div></div>
+        <div class="exp-dot"></div>
+        <div><div class="exp-sector">Architecture and Interior Design</div><div class="exp-company">Sathe and Associates</div><div class="exp-role">Junior Architect</div><p class="exp-desc">Managed interior design projects for residential properties valued at $500K+. Full client lifecycle for 3-4 concurrent clients. This background in spatial design shaped the systems-thinking approach that defines the marketing work that followed.</p><div class="metric-chips"><span class="metric-chip">$500K+ projects</span><span class="metric-chip">3-4 clients</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">04 · Portfolio</div>
+    <h2 class="section-title fade-up">Selected work<br><em>and projects.</em></h2>
+    <p class="lead fade-up" style="margin-bottom:3rem;">Professional campaigns, graduate analytics projects, and independent work - spanning campaign strategy, data analysis, B2B marketing, GTM planning, and startup ventures.</p>
+    <div class="filter-bar fade-up">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="analytics">Analytics</button>
+      <button class="filter-btn" data-filter="campaign">Campaigns</button>
+      <button class="filter-btn" data-filter="strategy">B2B Strategy</button>
+      <button class="filter-btn" data-filter="academic">Academic</button>
+    </div>
+    <div class="projects-grid fade-up">
+
+      <div class="project-card featured" data-category="analytics" data-href="dm-analytics.html">
+        <div class="card-top-bar coral"></div>
+        <div class="card-body">
+          <div class="card-award coral">Marketing Analytics · Stuart School of Business</div>
+          <div class="card-tags-row"><span class="ctag analytics">Data Analysis</span><span class="ctag analytics">Excel</span><span class="ctag analytics">Campaign Analytics</span><span class="ctag hl">$319M Dataset</span></div>
+          <div class="card-client">Academic · Illinois Tech · Marketing Analytics</div>
+          <div class="card-title">Direct Mail Campaign Analysis - $33.9M Revenue Shortfall Diagnosis</div>
+          <p class="card-desc">Analysed a 10.7M-piece direct mail campaign across 5 customer segments and 90+ travel destinations. Diagnosed a $33.9M revenue shortfall and built a data-backed budget reallocation strategy identifying $19-27M in recoverable revenue. Key finding: budget was massively misallocated - most spend on the worst-performing segment.</p>
+          <div class="card-metrics-row">
+            <div class="card-metric"><div class="n">10.7M</div><span>mail pieces analysed</span></div>
+            <div class="card-metric"><div class="n">$33.9M</div><span>shortfall diagnosed</span></div>
+            <div class="card-metric"><div class="n">$19-27M</div><span>recovery identified</span></div>
+            <div class="card-metric"><div class="n">90+</div><span>destinations mapped</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="analytics" data-href="powerbi-realestate.html">
+        <div class="card-top-bar gold"></div>
+        <div class="card-body">
+          <div class="card-award" style="background:var(--gold);color:var(--ink);">PowerBI · Analytical Project</div>
+          <div class="card-tags-row"><span class="ctag analytics">PowerBI</span><span class="ctag analytics">Dashboard Design</span><span class="ctag">Real Estate</span></div>
+          <div class="card-client">Analytical Project · Real Estate Market</div>
+          <div class="card-title">Bengaluru Real Estate Market Intelligence Dashboard</div>
+          <p class="card-desc">A PowerBI dashboard tracking offline marketing campaign performance for premium residential launches across 12 Bengaluru micro-markets - correlating print ads, hoardings, and event spend with inquiry velocity, site visit conversion, and booking rates.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">12</div><span>micro-markets tracked</span></div><div class="card-metric"><div class="n">PowerBI</div><span>tool</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="analytics" data-href="tableau-travel.html">
+        <div class="card-top-bar blue"></div>
+        <div class="card-body">
+          <div class="card-award" style="background:#4A90D9;color:#fff;">Tableau · Analytical Project</div>
+          <div class="card-tags-row"><span class="ctag analytics">Tableau</span><span class="ctag analytics">SEO Analytics</span><span class="ctag">Travel Industry</span></div>
+          <div class="card-client">Analytical Project · Holidify.com Experience</div>
+          <div class="card-title">Travel Recovery Analytics Dashboard</div>
+          <p class="card-desc">Tableau dashboard tracking Holidify.com's content-led recovery post-pandemic. Unified Google Search Console, Analytics, SEMrush, and Ahrefs data into a content ROI scoring model across 15 regional teams.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">+50%</div><span>organic traffic tracked</span></div><div class="card-metric"><div class="n">Tableau</div><span>tool</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card featured" data-category="campaign" data-href="offline.html">
+        <div class="card-top-bar"></div>
+        <div class="card-body">
+          <div class="card-award">2nd Place · MindHack 2026 · ISSA Chicago</div>
+          <div class="card-tags-row"><span class="ctag hl">GTM Strategy</span><span class="ctag hl">Brand Strategy</span><span class="ctag">Competition</span><span class="ctag">Chicago</span></div>
+          <div class="card-client">Academic · MindHack 2026</div>
+          <div class="card-title">Offline Brewing Co. - Full Offline GTM Strategy</div>
+          <p class="card-desc">Complete go-to-market strategy for a premium canned cold brew coffee built entirely without digital tools in 9 hours. Competitive differentiation, 7 distinct campaigns across 4 quarters, loyalty programme, and full distribution architecture. Won 2nd place at the inaugural MindHack event.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">9 hrs</div><span>competition window</span></div><div class="card-metric"><div class="n">7</div><span>campaigns planned</span></div><div class="card-metric"><div class="n">4 Qtrs</div><span>GTM horizon</span></div><div class="card-metric"><div class="n">#2</div><span>final placement</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="campaign" data-href="reliance-foundation.html">
+        <div class="card-top-bar amber"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Campaign Strategy</span><span class="ctag analytics">Analytics</span><span class="ctag">CSR</span></div>
+          <div class="card-client">Pink Lemonade · Reliance Foundation</div>
+          <div class="card-title">Next Step for India - Campaign Suite</div>
+          <p class="card-desc">4-month campaign suite across Instagram, LinkedIn, Twitter, and YouTube. Managed 759K-follower audience, tracked performance via RivalIQ, delivered 10.2M monthly engagements - ranking #2 globally behind Gates Foundation.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">759K</div><span>audience managed</span></div><div class="card-metric"><div class="n">10.2M</div><span>monthly engagements</span></div><div class="card-metric"><div class="n">#2</div><span>global rank</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="campaign" data-href="adarsh.html">
+        <div class="card-top-bar coral"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Annual Strategy</span><span class="ctag analytics">Performance Review</span><span class="ctag">Real Estate</span></div>
+          <div class="card-client">Pink Lemonade · Adarsh Developers</div>
+          <div class="card-title">Adarsh - Full Year Social Strategy and Brand Campaign</div>
+          <p class="card-desc">Full-year performance review, competitive benchmarking, 6-month strategic plan, and "Live Spectacularly" brand campaign for a luxury real estate brand. 39.7M total reach. 2.2M views on top reel.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">39.7M</div><span>total reach</span></div><div class="card-metric"><div class="n">2.2M</div><span>top reel views</span></div><div class="card-metric"><div class="n">45.79%</div><span>peak LinkedIn ER</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card featured" data-category="strategy" data-href="kirtilals.html">
+        <div class="card-top-bar" style="background:linear-gradient(to right,#8B5E3C,transparent);"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Luxury Brand Strategy</span><span class="ctag hl">New Business Pitch</span><span class="ctag">HNI / UHNI</span></div>
+          <div class="card-client">Pink Lemonade · Kirtilals Jewellers</div>
+          <div class="card-title">Kirtilals - Repositioning an 85-Year Legacy Diamond Brand</div>
+          <p class="card-desc">Full new-business pitch repositioning Kirtilals as India's definitive ultra-luxury heirloom jeweller. Competitive analysis against Zoya, Sabyasachi, VBJ, Cartier, and Tiffany. Two campaign platforms: "Visibly Brilliant" and "In Diamonds, We Live On." Full digital strategy across 5 platforms with persona-driven influencer matrix.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">3</div><span>buyer personas</span></div><div class="card-metric"><div class="n">5</div><span>platforms</span></div><div class="card-metric"><div class="n">2</div><span>campaign platforms</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="strategy" data-href="mtr.html">
+        <div class="card-top-bar blue"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">FMCG Strategy</span><span class="ctag hl">New Business Pitch</span><span class="ctag">100-Year Brand</span></div>
+          <div class="card-client">Pink Lemonade · MTR Foods India</div>
+          <div class="card-title">MTR Foods - Full Digital Strategy for a 100-Year Brand</div>
+          <p class="card-desc">Competitive analysis of 8 brands, SEO and e-commerce audit, two full campaign concepts - "Simply Enjoy Maadi" (Bengaluru migrant campaign) and "Cent Percent Ruchulu" (Coastal AP centenary celebration) plus channel-specific digital strategy.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">8</div><span>competitors analysed</span></div><div class="card-metric"><div class="n">2</div><span>full campaigns</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="strategy" data-href="workship.html">
+        <div class="card-top-bar blue"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">B2B Launch Strategy</span><span class="ctag hl">GTM</span><span class="ctag">Co-Working</span></div>
+          <div class="card-client">Pink Lemonade · Workship by Sumadhura</div>
+          <div class="card-title">Workship - B2B Go-To-Market and Digital Launch Strategy</div>
+          <p class="card-desc">Full launch strategy for a premium co-working brand (416 seats) backed by Sumadhura's 30-year real estate legacy. Three-phase GTM, launch event strategy with keynote speakers, long-form content IP concept, and LinkedIn paid media framework.</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="campaign" data-href="neo-kavach.html">
+        <div class="card-top-bar blue"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Product Launch</span><span class="ctag">India's First</span><span class="ctag">Safety Innovation</span></div>
+          <div class="card-client">Pink Lemonade · Neo Kavach</div>
+          <div class="card-title">India's First Motorcycle Airbag Vest - Launch Campaign</div>
+          <p class="card-desc">Two-month launch campaign for India's first motorcycle airbag vest. Built brand awareness and rider community across 4 platforms. Achieved approx. 3 INR per click on Instagram Reels.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">3 INR</div><span>cost per click</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="campaign" data-href="aadyam.html">
+        <div class="card-top-bar purple"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Content Strategy</span><span class="ctag">Luxury Fashion</span><span class="ctag">Seasonal</span></div>
+          <div class="card-client">Pink Lemonade · Aadyam Handwoven</div>
+          <div class="card-title">Dhaagon Ka Naya Fasana - New Year and Diwali Campaigns</div>
+          <p class="card-desc">Multi-campaign content strategy for a premium handloom brand - the 3-month "Dhaagon Ka Naya Fasana" New Year campaign and Diwali 2024 regional series blending artisan storytelling with sustainability.</p>
+        </div>
+      </div>
+
+      <div class="project-card featured" data-category="academic" data-href="ai-scanner.html">
+        <div class="card-top-bar blue"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">GTM Strategy</span><span class="ctag hl">B2B SaaS</span><span class="ctag analytics">KPI Framework</span><span class="ctag">Academic</span></div>
+          <div class="card-client">Academic · Illinois Tech · MAX504</div>
+          <div class="card-title">AISoftwareScanner - Complete Marketing Plan for B2B Security SaaS</div>
+          <p class="card-desc">Full marketing plan for an AI-powered VS Code security extension. Competitive landscape analysis (vs Snyk AI, Qwiet AI, ZeroThreat), audience segmentation, SWOT, 4-phase GTM rollout, pricing strategy ($15/user vs $20-30 industry), and detailed success metrics per phase.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">4</div><span>GTM phases</span></div><div class="card-metric"><div class="n">$15</div><span>vs $20-30 industry</span></div><div class="card-metric"><div class="n">75-80%</div><span>target retention</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="campaign" data-href="cinebels.html">
+        <div class="card-top-bar purple"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Anniversary Campaign</span><span class="ctag">HNI Activation</span></div>
+          <div class="card-client">Pink Lemonade · Cinebels</div>
+          <div class="card-title">Cinebels 25 Years - Anniversary Campaign Suite</div>
+          <p class="card-desc">Five campaign activation concepts for a premium home audio brand's 25th anniversary - HNI gift hampers, live audio events, limited edition speakers, a Cinebels x Spotify collaboration, and a Silver Ticket HNI draw.</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="academic" data-href="database.html">
+        <div class="card-top-bar" style="background:linear-gradient(to right,#0D9488,transparent);"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag analytics">SQL</span><span class="ctag analytics">Database Design</span><span class="ctag">Academic</span></div>
+          <div class="card-client">Academic · Illinois Tech · Richard Ivey School</div>
+          <div class="card-title">PhD Program Database Redesign - SQL and ER Modelling</div>
+          <p class="card-desc">Full relational database for PhD program management at Richard Ivey School of Business. 9-entity ER model, normalization, data dictionary, and physical SQL implementation.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">9</div><span>entities</span></div><div class="card-metric"><div class="n">SQL</div><span>implementation</span></div></div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="academic" data-href="evoplay.html">
+        <div class="card-top-bar" style="background:linear-gradient(to right,#3A7D44,transparent);"></div>
+        <div class="card-body">
+          <div class="card-tags-row"><span class="ctag hl">Startup Founder</span><span class="ctag">Mental Health</span><span class="ctag">AI + Gaming</span></div>
+          <div class="card-client">Founder · EvoPlay</div>
+          <div class="card-title">EvoPlay - Mental Health Board Game Startup</div>
+          <p class="card-desc">Founded EvoPlay, a mental health-focused board game company integrating AI personalisation for adaptive gameplay. Collaborating with Kaplan Institute's Startup Studio (Illinois Tech) for 2026 investor pitch.</p>
+          <div class="card-metrics-row"><div class="card-metric"><div class="n">2023</div><span>founded</span></div><div class="card-metric"><div class="n">2026</div><span>launch target</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">05 · Education</div>
+    <h2 class="section-title fade-up">Building the<br><em>analytical edge.</em></h2>
+    <div class="edu-grid fade-up">
+      <div class="edu-card current">
+        <div class="edu-year">Jul 2025 - May 2027 · In Progress</div>
+        <div class="edu-degree">Master's in Marketing Analytics</div>
+        <div class="edu-school">Stuart School of Business · Illinois Institute of Technology · Chicago, IL</div>
+        <div class="edu-gpa">GPA: 3.5 / 4.0</div>
+        <div class="stem-badge">STEM-Designated · OPT Eligible up to 3 Years</div>
+        <div class="course-tags"><span class="course-tag">Marketing Strategy</span><span class="course-tag">Business Statistics and Analytics</span><span class="course-tag">Database Design and SQL</span><span class="course-tag">Marketing Analytics</span></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Sep 2012 - Jun 2017</div>
+        <div class="edu-degree">Bachelor of Architecture</div>
+        <div class="edu-school">Srinivas Institute of Technology (VTU) · Mangalore, India</div>
+        <div class="edu-gpa">GPA: 3.2 / 4.0</div>
+        <div class="course-tags"><span class="course-tag">Editorial Team</span><span class="course-tag">Media and Publishing Head</span><span class="course-tag">Design Thinking</span><span class="course-tag">Campaign Building</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-label fade-up">06 · Leadership and Volunteering</div>
+    <h2 class="section-title fade-up">Beyond the<br><em>brief.</em></h2>
+    <div class="extra-grid fade-up">
+      <div class="extra-card"><div class="extra-icon">🏛️</div><div class="extra-title">Founding President, AMA x Illinois Tech</div><div class="extra-sub">Aug 2025 - Present</div><p class="extra-desc">Launched the AMA Collegiate Chapter at Illinois Tech - the first of its kind. Runs executive meetings, plans events, represents Illinois Tech at national level.</p></div>
+      <div class="extra-card"><div class="extra-icon">📊</div><div class="extra-title">Build Student Consultant - Data Analytics</div><div class="extra-sub">Oct - Nov 2025 · The Build Fellowship</div><p class="extra-desc">"Signals in the Data: Unlocking Hidden Marketing Insights" - analysed datasets using Excel, PowerBI, Tableau, and Google Analytics to surface actionable insights.</p></div>
+      <div class="extra-card"><div class="extra-icon">🎙️</div><div class="extra-title">Stuart Professional Toastmasters</div><div class="extra-sub">Aug 2025 - Present</div><p class="extra-desc">Regular public speaking sessions and leadership workshops - developing executive communication skills to complement data-driven strategy.</p></div>
+      <div class="extra-card"><div class="extra-icon">✍️</div><div class="extra-title">Social Media Copywriter · AMA Chicago</div><div class="extra-sub">Oct 2025 - Present</div><p class="extra-desc">Writing copy for AMA Chicago's Instagram and LinkedIn handles. SEO-friendly long-form blog content for the AMA website.</p></div>
+      <div class="extra-card"><div class="extra-icon">📰</div><div class="extra-title">Media and Publishing Head · N.A.S.A Imbibe</div><div class="extra-sub">Jun - Jul 2015 · Mangalore, India</div><p class="extra-desc">Strategised branding for a national architecture students' event. Curated a 100-page event magazine distributed to all attendees.</p></div>
+      <div class="extra-card"><div class="extra-icon">🌍</div><div class="extra-title">Volunteer Event Planner · Make A Difference</div><div class="extra-sub">Apr 2012 - Jul 2015 · Mangalore</div><p class="extra-desc">Planned charity events for 5,000-40,000 attendees (4x per year). Managed regional social media campaigns with 10-15 posts per month.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">07 · Contact</div>
+    <h2 class="section-title fade-up">Let's build<br><em>something great.</em></h2>
+    <div class="contact-grid fade-up">
+      <div>
+        <p class="lead" style="margin-bottom:2rem;">I am actively looking for full-time roles in marketing analytics, digital strategy, or integrated marketing in Chicago. With 8 years of real-world campaign execution and an analytics master's in progress, I bring the strategic instinct of a senior marketer combined with the data fluency of an analytics professional.</p>
+        <a href="mailto:ssen13@hawk.illinoistech.edu" class="contact-link"><span class="li">✉️</span><div><span class="ll">Email</span><span class="lv">ssen13@hawk.illinoistech.edu</span></div></a>
+        <a href="https://www.linkedin.com/in/shalakasen/" target="_blank" class="contact-link"><span class="li">💼</span><div><span class="ll">LinkedIn</span><span class="lv">linkedin.com/in/shalakasen</span></div></a>
+        <a href="tel:+13126173443" class="contact-link"><span class="li">📱</span><div><span class="ll">Phone</span><span class="lv">(312) 617-3443</span></div></a>
+      </div>
+      <div>
+        <div class="avail-box"><h4>Availability and Work Authorisation</h4><p>Available for full-time, internship, or contract roles. Authorised to work in the US under STEM OPT - no immediate sponsorship required.</p><div class="avail-tags"><span class="avail-tag">STEM OPT Eligible</span><span class="avail-tag">Full-Time Ready</span><span class="avail-tag">Chicago, IL</span><span class="avail-tag">Open to Remote</span><span class="avail-tag">Available Now</span></div></div>
+        <div style="padding:1.5rem;background:var(--card);border:1px solid var(--border);"><div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:var(--teal);text-transform:uppercase;margin-bottom:.8rem;">Target Roles</div><div class="role-tags"><span class="role-tag">Marketing Analyst</span><span class="role-tag">Digital Strategist</span><span class="role-tag">Brand Manager</span><span class="role-tag">Content Strategist</span><span class="role-tag">Growth Marketer</span><span class="role-tag">SEO Specialist</span><span class="role-tag">Campaign Manager</span><span class="role-tag">Data-Driven Marketer</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-l">Shalaka <span>Sen</span></div><div class="footer-r">Marketing Analytics · Chicago, IL · 2025</div></footer>
+
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.project-card').forEach(card=>{if(f==='all'||card.dataset.category===f){card.classList.remove('hidden');}else{card.classList.add('hidden');}});});});
+document.querySelectorAll('.project-card[data-href]').forEach(card=>{card.addEventListener('click',()=>window.location.href=card.dataset.href);});
+</script>
+</body>
+</html>

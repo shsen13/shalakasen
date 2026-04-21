@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neo Kavach  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:var(--navy2);">
+  <div class="cs-hero-bg">NK</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Product Launch · Safety Innovation · Organic + Paid</div>
+    <h1>Neo<br><em>Kavach</em></h1>
+    <p class="cs-tagline">Two-month launch campaign (Apr-May 2025) for India's first motorcycle airbag vest  - building brand awareness, introducing an innovation to rider communities, and establishing Neo Kavach as India's road safety leader across 4 digital platforms.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Client</label><span>Neo Kavach via Pink Lemonade</span></div>
+      <div class="cs-meta-item"><label>Product</label><span>India's First Motorcycle Airbag Vest</span></div>
+      <div class="cs-meta-item"><label>Period</label><span>April - May 2025</span></div>
+      <div class="cs-meta-item"><label>Channels</label><span>Instagram · Facebook · LinkedIn · YouTube</span></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(28,25,23,.1);">
+      <div class="stat-box"><div class="n">₹3</div><div class="l">Cost-per-click on Instagram Reels</div></div>
+      <div class="stat-box"><div class="n">4</div><div class="l">Platforms managed simultaneously</div></div>
+      <div class="stat-box"><div class="n">India's 1st</div><div class="l">Motorcycle airbag vest launch</div></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">01 · The Campaign</div>
+    <h2 class="section-title fade-up">Launching India's<br><em>road safety revolution.</em></h2>
+    <p class="lead fade-up">Neo Kavach entered a market with no direct comparison  - this was category creation, not competition. The launch strategy focused on product education, building a rider community (Kavach Tribe), and establishing credibility through founder-led authentic content and genuine road safety storytelling.</p>
+    <div class="cards-grid fade-up" style="margin-top:2rem;">
+      <div class="card"><div class="card-top"></div><h4>The Neo Edge  - Product Education</h4><p>360° content explaining the Neo Kavach airbag: how it deploys in milliseconds, design & durability, real-world applications. Made safety sensibly stylish and aspirational  - not fear-based. Positioned as a lifestyle accessory for safety-conscious riders.</p></div>
+      <div class="card"><div class="card-top amber"></div><h4>Kavach Tribe / Neo-Hood  - Community Building</h4><p>Interactive posts, Q&As, and challenges building rider community culture. Safety = confidence, skill, and respect. Created a sense of belonging to something bigger  - a movement, not just a product purchase.</p></div>
+      <div class="card"><div class="card-top green"></div><h4>The Rider Playbook  - Expert Content</h4><p>Safety tips, myth-busting, riding techniques, posture corrections, urban/touring strategies. Positioned Neo Kavach as an expert resource for every rider  - not just a product brand.</p></div>
+      <div class="card"><div class="card-top blue"></div><h4>Founder-Led Authenticity</h4><p>Content from live events featuring the founder deeply resonated with the audience. Authentic, credibility-building storytelling from events and demonstrations drove higher engagement than polished promotional content.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">02 · Skills Demonstrated</div>
+    <div class="skills-wrap fade-up">
+      <span class="skill-pill">New Product Launch Campaign</span>
+      <span class="skill-pill">Category Creation Marketing</span>
+      <span class="skill-pill">Community Building Strategy</span>
+      <span class="skill-pill">Paid + Organic Social</span>
+      <span class="skill-pill">Multi-Platform Campaign Management</span>
+      <span class="skill-pill">B2C Brand Strategy</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

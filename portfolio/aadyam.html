@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadyam Handwoven  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:var(--navy2);">
+  <div class="cs-hero-bg">AH</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Luxury Fashion · Content Strategy · Seasonal Campaigns</div>
+    <h1>Aadyam<br><em>Handwoven</em></h1>
+    <p class="cs-tagline">Multi-campaign content strategy for a premium handloom brand  - including the "Dhaagon Ka Naya Fasana" New Year campaign (Jan-Mar 2025) and Diwali 2024 regional campaign series, blending artisan storytelling, sustainability, and festive celebration.</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Client</label><span>Aadyam Handwoven via Pink Lemonade</span></div>
+      <div class="cs-meta-item"><label>Category</label><span>Premium Indian Handloom / Luxury Fashion</span></div>
+      <div class="cs-meta-item"><label>Campaigns</label><span>New Year (Jan-Mar '25) + Diwali '24</span></div>
+      <div class="cs-meta-item"><label>Platforms</label><span>Instagram · Facebook</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">01 · Campaign 1: Dhaagon Ka Naya Fasana</div>
+    <h2 class="section-title fade-up">Weaving new beginnings,<br><em>one thread at a time.</em></h2>
+    <p class="lead fade-up">"Dhaagon Ka Naya Fasana" (A New Story of Threads)  - a 3-month campaign (Jan-Mar 2025) celebrating the origins of craftsmanship, bonds of love, and the vibrance of cultural renewal. Each month was a chapter in a larger narrative of heritage, sustainability, and timeless luxury.</p>
+    <div class="cards-grid fade-up" style="margin-top:2rem;">
+      <div class="card"><div class="card-top" style="background:#7C3AED;"></div><h4>January: The Loom Awakens</h4><p>Karigar Ke Sapne (Artisan's Dreams)  - master weaver spotlights. Sankranti festive content. Honouring the origins of craftsmanship with intimate storytelling that positions each saree as a piece of art, not just fabric.</p></div>
+      <div class="card"><div class="card-top amber"></div><h4>February: Threads of Connection</h4><p>Parampara Ka Aanchal  - Heritage + modern elegance. Celeb and influencer-led content. Valentine's Day context: sarees as timeless gifts. Love, passion, and generational bonds told through fabric stories.</p></div>
+      <div class="card"><div class="card-top green"></div><h4>March: Vibrance Woven In</h4><p>Tyohaar Ki Dhaagon  - Holi-inspired palette. Zimmedaar Dhaage (sustainable weaving, eco-friendly dyes, artisan support). Community engagement with #MyNewStory hashtag and customer story amplification.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">02 · Campaign 2: Diwali 2024 Regional Series</div>
+    <h2 class="section-title fade-up">Five cities.<br><em>Five Diwalis.</em></h2>
+    <p class="lead fade-up">The Diwali '24 campaign created a carousel series for each major Indian textile region  - connecting Aadyam's handloom heritage to the unique Diwali traditions of that region. A celebration of diversity through the common thread of craft.</p>
+    <div class="cards-grid fade-up">
+      <div class="card"><div class="card-top" style="background:#7C3AED;"></div><h4>Varanasi Diwali</h4><p>"An Eternal Dance of Light and Faith"  - The ancient ghats, the Ganga, aarti ceremonies, the unique Malayiyo dessert, and Dev Diwali celebrations. Connected to Aadyam's Banarasi weaving heritage.</p></div>
+      <div class="card"><div class="card-top amber"></div><h4>Pochampalli / Tamil Nadu</h4><p>"Legends, Rituals, and Festivities"  - Lord Krishna's victory over Narakasura, traditional sweets (Adirasam, Murukku), Lakshmi Pooja, fireworks. Connects to Pochampalli's iconic ikat weaving tradition.</p></div>
+      <div class="card"><div class="card-top green"></div><h4>Bhuj Diwali</h4><p>Kutch textile traditions tied to Diwali celebration  - handwoven fabrics that carry the spirit of Kutch's vibrant craft heritage into festive celebration.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">03 · Skills Demonstrated</div>
+    <div class="skills-wrap fade-up">
+      <span class="skill-pill">Luxury Content Strategy</span>
+      <span class="skill-pill">Seasonal Campaign Development</span>
+      <span class="skill-pill">Indian Heritage Brand Storytelling</span>
+      <span class="skill-pill">Sustainability Messaging</span>
+      <span class="skill-pill">Social Media Content Calendar</span>
+      <span class="skill-pill">Influencer Marketing Framework</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

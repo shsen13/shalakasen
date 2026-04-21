@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AISoftwareScanner  - Shalaka Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_theme.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="index.html" class="nav-back">← Portfolio</a>
+  <div class="nav-brand">Shalaka <span>Sen</span></div>
+</nav>
+<section class="cs-hero" style="background:var(--navy2);">
+  <div class="cs-hero-bg">AI</div>
+  <div class="cs-hero-content">
+    <div class="cs-type">Academic · B2B SaaS · Full Marketing Plan</div>
+    <h1>AISoftwareScanner</h1>
+    <p class="cs-tagline">Complete marketing plan for an AI-powered Visual Studio extension that helps developers catch code security vulnerabilities in real time  - including competitive landscape analysis, GTM strategy, pricing, distribution, and KPIs. Academic project, Illinois Tech (MAX504).</p>
+    <div class="cs-meta-strip">
+      <div class="cs-meta-item"><label>Period</label><span>2025 · Stuart School of Business, Illinois Tech</span></div>
+    </div>
+  </div>
+</section>
+<section class="section section-bg">
+  <div class="section-inner">
+    <div class="section-label fade-up">Overview</div>
+    <h2 class="section-title fade-up">What I <em>delivered.</em></h2>
+    <div class="cards-grid two-col fade-up">
+      <div class="card"><div class="card-top"></div><h4>GTM: 4-Phase Launch Strategy</h4><p>Phase 1 (Pre-Launch, 4-6 weeks): developer community engagement, GitHub/Slack signups, webinars  - target 100-150 signups. Phase 2 (Soft Launch, 6-8 weeks): 7-day freemium, LinkedIn/Google Ads, live demos  - target 35-40% trial activation. Phase 3 (Full Launch, 8-10 weeks): paid conversion, customer stories, co-marketing with GitHub/VS Code  - 15-20% trial-to-paid. Phase 4 (Growth, 3-6 months): referral programs, enterprise sales, organic growth  - MRR target $2,800-$3,600.</p></div><div class="card"><div class="card-top"></div><h4>Competitive Analysis & Pricing</h4><p>Vs Snyk AI (broad DevSecOps), Qwiet AI (enterprise focus), ZeroThreat (compliance tooling). Differentiator: in-IDE context-aware fix suggestions (not just alerts), interactive dashboard, downloadable reports. Pricing: $15/user/month (vs $20-30 industry standard). Enterprise: $250/month for 25 seats (~$10/user), 75-80% target retention rate.</p></div><div class="card"><div class="card-top"></div><h4>Distribution Strategy</h4><p>Direct: VS Code marketplace + website. Startup communities: 1871, TechNexus, WeWork partner onboarding. VC portfolio outreach: positioned as "security-readiness" tool for audit-prone startups. University/bootcamp integration: builds secure coding habits early and creates future enterprise pipeline.</p></div><div class="card"><div class="card-top"></div><h4>KPIs & Success Metrics</h4><p>Phase-specific targets across 4 phases: signups, trial activation rate, ad CTR, conversion to paid, case studies published, co-marketing campaigns, MRR, referral share, and annual retention rate. All targets grounded in industry benchmarks with rationale.</p></div>
+    </div>
+    
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">Skills Demonstrated</div>
+    <div class="skills-wrap fade-up"><span class="skill-pill">GTM Strategy</span><span class="skill-pill">B2B SaaS Marketing</span><span class="skill-pill">Competitive Analysis</span><span class="skill-pill">Pricing Strategy</span><span class="skill-pill">Distribution Strategy</span><span class="skill-pill">KPI Framework</span><span class="skill-pill">Marketing Analytics</span></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-l">Shalaka <span>Sen</span></div>
+  <div class="footer-r"><a href="index.html">← Portfolio</a></div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement;document.getElementById('progress').style.width=(p.scrollTop/(p.scrollHeight-p.clientHeight)*100)+'%';});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
